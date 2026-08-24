@@ -36,3 +36,5 @@ export const FPS = 30;
 // Тишина до и после реплики внутри сцены (сек)
 export const LEAD_SEC = 0.2;
 export const TAIL_SEC = 0.55;
+// Длина кросс-фейда между сценами в TransitionSeries (кадры)
+export const TRANSITION_FRAMES = 10;
