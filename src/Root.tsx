@@ -22,6 +22,7 @@ export const episodeFrames = (metas: SceneMeta[]): number =>
   TRANSITION_FRAMES * Math.max(0, metas.length - 1);
 import type { Episode, Scene, SceneMeta } from "./lib/types";
 import { Karaoke } from "./lib/Karaoke";
+import { OverlapProbe } from "./lib/OverlapProbe";
 import { Particles, SceneContainer } from "./lib/Motion";
 import { HookScene } from "./scenes/HookScene";
 import { DiagramScene, diagramImpacts } from "./scenes/DiagramScene";
@@ -158,6 +159,7 @@ const EpisodeComp: React.FC<EpisodeProps> = ({ episodeId, episode, metas }) => {
       <Background />
       <Audio loop src={staticFile("music/bed.wav")} volume={musicVolume} />
       <TransitionSeries>{items}</TransitionSeries>
+      <OverlapProbe />
     </AbsoluteFill>
   );
 };
@@ -180,6 +182,7 @@ const PreviewComp: React.FC<PreviewProps> = ({ scene }) => {
       {scene.type !== "hook" ? (
         <Karaoke words={meta.words} sceneFrames={frames} cutoffFrames={0} />
       ) : null}
+      <OverlapProbe />
     </AbsoluteFill>
   );
 };

@@ -101,6 +101,7 @@ export interface StoryBeat {
     | "cuckoo-cycle"
     | "cuckoo-stash"
     | "secret-sharing"
+    | "mt-recovery"
     | "reservoir-sampling"
     | "inverse-sqrt-bits"
     | "merkle-tree"
@@ -119,7 +120,13 @@ export interface StoryBeat {
     | "pollard-rho"
       | "count-min-sketch"
       | "sudoku-exact-cover"
-      | "amdahl-speedup";
+      | "amdahl-speedup"
+      | "bbp-digit"
+      | "bbp-extract"
+      | "median-of-medians"
+      | "gray-code"
+      | "utf8-boundary"
+      | "consistent-hash-ring";
   onWord?: string; // бит начинается на этом слове реплики
   params?: Record<string, unknown>;
 }

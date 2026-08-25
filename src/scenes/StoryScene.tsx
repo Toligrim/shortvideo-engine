@@ -11,6 +11,7 @@ import { OrbitFftGroups } from "./OrbitFftGroups";
 import { GpsRelativity } from "./GpsRelativity";
 import { InverseSqrtBits } from "./InverseSqrtBits";
 import { BusyBeaverVisual } from "./BusyBeaverVisual";
+import { MtRecoveryVisual, type MtRecoveryPhase } from "./MtRecoveryVisual";
 import { SecretSharingVisual } from "./SecretSharingVisual";
 import { CounterVisual, CounterPhase } from "./CounterVisual";
 import { TimsortRunsVisual } from "./TimsortRunsVisual";
@@ -24,6 +25,12 @@ import { PollardRhoVisual, type PollardRhoPhase } from "./PollardRhoVisual";
 import { CountMinSketchVisual, type CountMinSketchPhase } from "./CountMinSketchVisual";
 import { SudokuExactCoverVisual, type SudokuExactCoverPhase } from "./SudokuExactCoverVisual";
 import { AmdahlSpeedupVisual, type AmdahlSpeedupPhase } from "./AmdahlSpeedupVisual";
+import { BbpDigitVisual, type BbpDigitPhase } from "./BbpDigitVisual";
+import { BbpExtractVisual, type BbpExtractPhase } from "./BbpExtractVisual";
+import { MedianOfMediansVisual, type MedianOfMediansPhase } from "./MedianOfMediansVisual";
+import { GrayCodeVisual, type GrayCodePhase } from "./GrayCodeVisual";
+import { Utf8BoundaryVisual, type Utf8BoundaryPhase } from "./Utf8BoundaryVisual";
+import { ConsistentHashRingVisual, type ConsistentHashPhase } from "./ConsistentHashRingVisual";
 
 /* ──────────────────────────── расписание битов ──────────────────────────── */
 
@@ -79,6 +86,7 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
     if (beat.visual === "hamming-word") impact = start + Math.round(dur * 0.58);
     if (beat.visual === "hamming-syndrome") impact = start + Math.round(dur * 0.64);
     if (beat.visual === "gps-relativity") impact = start + Math.round(dur * 0.62);
+    if (beat.visual === "mt-recovery") impact = start + Math.round(dur * 0.55);
     if (beat.visual === "orbit-fft-groups") {
       const phase = beat.params?.phase;
       impact = start + Math.round(dur * (phase === "orbit" ? 0.68 : 0.58));
@@ -138,6 +146,18 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
       impact = start + Math.round(dur * (phase === "cover" ? 0.6 : phase === "uncover" ? 0.65 : 0.58));
     }
     if (beat.visual === "amdahl-speedup") impact = start + Math.round(dur * 0.6);
+    if (beat.visual === "bbp-digit") impact = start + Math.round(dur * 0.58);
+    if (beat.visual === "bbp-extract") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "digit" ? 0.72 : phase === "remainders" ? 0.62 : 0.55));
+    }
+    if (beat.visual === "median-of-medians") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "pivot" ? 0.68 : phase === "partition" ? 0.72 : 0.58));
+    }
+    if (beat.visual === "gray-code") impact = start + Math.round(dur * 0.6);
+    if (beat.visual === "utf8-boundary") impact = start + Math.round(dur * 0.62);
+    if (beat.visual === "consistent-hash-ring") impact = start + Math.round(dur * 0.62);
     return { beat, start, end, impact };
   });
 };
@@ -193,6 +213,9 @@ export const storySfx = (
       const ph = s.beat.params?.phase;
       const sound = ph === "factory" ? "click" : ph === "balance" ? "ding" : "pop";
       events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "mt-recovery") {
+      events.push({ frame: s.impact, sound: "ding" });
     }
     if (s.beat.visual === "orbit-fft-groups") {
       const ph = s.beat.params?.phase;
@@ -264,6 +287,26 @@ export const storySfx = (
       events.push({ frame: s.impact, sound });
     }
     if (s.beat.visual === "amdahl-speedup") events.push({ frame: s.impact, sound: "pop" });
+    if (s.beat.visual === "bbp-digit") {
+      const ph = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: ph === "extract" ? "ding" : "pop" });
+    }
+    if (s.beat.visual === "bbp-extract") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "digit" ? "ding" : ph === "remainders" ? "pop" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "median-of-medians") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "pivot" ? "ding" : ph === "partition" ? "slam" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "gray-code") events.push({ frame: s.impact, sound: "pop" });
+    if (s.beat.visual === "utf8-boundary") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "broken" ? "pop" : ph === "resync" ? "ding" : "whoosh";
+      events.push({ frame: s.impact, sound });
+    }
   }
   return events;
 };
@@ -7468,6 +7511,7 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "hamming-word": { scale: 0.9, y: -25 },
     "hamming-syndrome": { scale: 0.88, y: -25 },
     "gps-relativity": { scale: 0.9, y: -20 },
+    "mt-recovery": { scale: 0.92, y: -20 },
     "cuckoo-table": { scale: 0.9, y: -30 },
     "cuckoo-cycle": { scale: 0.88, y: -30 },
     "cuckoo-stash": { scale: 0.9, y: -20 },
@@ -7488,6 +7532,8 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "count-min-sketch": { scale: 0.88, y: -20 },
     "sudoku-exact-cover": { scale: 0.88, y: -22 },
     "amdahl-speedup": { scale: 0.9, y: -20 },
+    "gray-code": { scale: 0.92, y: -10 },
+    "consistent-hash-ring": { scale: 0.9, y: -20 },
   };
   const cur = cams[slot.beat.visual] ?? { scale: 1, y: 0 };
   const prev = idx > 0 ? cams[slots[idx - 1].beat.visual] ?? cur : cur;
@@ -7750,6 +7796,15 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             phase={(slot.beat.params?.phase as "orbit" | "speed" | "gravity" | "balance" | "factory" | "correction" | undefined) ?? "orbit"}
           />
         );
+      case "mt-recovery":
+        return (
+          <MtRecoveryVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MtRecoveryPhase | undefined) ?? "outputs"}
+          />
+        );
       case "orbit-fft-groups":
         return (
           <OrbitFftGroups
@@ -7968,6 +8023,64 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             impactLocal={impactLocal}
             phase={(slot.beat.params?.phase as AmdahlSpeedupPhase | undefined) ?? "workers"}
             serial={slot.beat.params?.serial as number | undefined}
+          />
+        );
+      case "bbp-digit":
+        return (
+          <BbpDigitVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as BbpDigitPhase | undefined) ?? "formula"}
+            position={slot.beat.params?.position as number | undefined}
+            hexDigit={slot.beat.params?.hexDigit as string | undefined}
+          />
+        );
+      case "bbp-extract":
+        return (
+          <BbpExtractVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as BbpExtractPhase | undefined) ?? "series"}
+            position={slot.beat.params?.position as number | undefined}
+          />
+        );
+      case "median-of-medians":
+        return (
+          <MedianOfMediansVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MedianOfMediansPhase | undefined) ?? "groups"}
+          />
+        );
+      case "gray-code":
+        return (
+          <GrayCodeVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as GrayCodePhase | undefined) ?? "disk"}
+            value={slot.beat.params?.value as number | undefined}
+          />
+        );
+      case "utf8-boundary":
+        return (
+          <Utf8BoundaryVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as Utf8BoundaryPhase | undefined) ?? "stream"}
+          />
+        );
+      case "consistent-hash-ring":
+        return (
+          <ConsistentHashRingVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ConsistentHashPhase | undefined) ?? "ring"}
           />
         );
       default:
