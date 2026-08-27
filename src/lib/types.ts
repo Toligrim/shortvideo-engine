@@ -72,6 +72,7 @@ export interface StoryBeat {
     | "title-slam"
     | "password-leak"
     | "hash-table"
+    | "minimal-perfect-hash"
     | "collision-compare"
     | "heap-graph"
     | "gc-sweep"
@@ -89,6 +90,7 @@ export interface StoryBeat {
     | "hll-estimate"
     | "bloom-bitarray"
     | "bloom-probe"
+    | "xor-filter"
     | "coin-pair"
     | "bit-extractor"
     | "rule-110"
@@ -108,7 +110,8 @@ export interface StoryBeat {
     | "stable-matching"
     | "busy-beaver"
     | "union-find"
-    | "shuffle-deck"
+      | "shuffle-deck"
+      | "skip-list"
     | "timsort-runs"
     | "counter"
     | "mincut-contract"
@@ -126,7 +129,15 @@ export interface StoryBeat {
       | "median-of-medians"
       | "gray-code"
       | "utf8-boundary"
-      | "consistent-hash-ring";
+      | "consistent-hash-ring"
+      | "trie-growth"
+      | "suffix-automaton"
+      | "bwt-matrix"
+      | "bwt-invert"
+      | "quic-migration"
+    | "hilbert-curve"
+    | "elias-fano"
+    | "raft-quorum";
   onWord?: string; // бит начинается на этом слове реплики
   params?: Record<string, unknown>;
 }
