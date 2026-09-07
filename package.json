@@ -1,7 +1,7 @@
 {
-  "name": "shortvideo-engine",
+  "name": "video",
   "version": "1.0.0",
-  "description": "Remotion-движок рендера вертикальных обучающих роликов: язык сцен, детерминированные тайминги по озвучке, кросс-фейд переходов.",
+  "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

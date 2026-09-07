@@ -9,6 +9,7 @@ import { PulseRing } from "../lib/Motion";
 import { SceneHeading } from "./SceneHeading";
 import { OrbitFftGroups } from "./OrbitFftGroups";
 import { GpsRelativity } from "./GpsRelativity";
+import { GpsPseudorangeVisual } from "./GpsPseudorangeVisual";
 import { InverseSqrtBits } from "./InverseSqrtBits";
 import { BusyBeaverVisual } from "./BusyBeaverVisual";
 import { MtRecoveryVisual, type MtRecoveryPhase } from "./MtRecoveryVisual";
@@ -39,6 +40,59 @@ import { HilbertCurveVisual, type HilbertPhase } from "./HilbertCurveVisual";
 import { SkipListVisual, type SkipListPhase } from "./SkipListVisual";
 import { EliasFanoVisual, type EliasFanoPhase } from "./EliasFanoVisual";
 import { RaftQuorumVisual, type RaftQuorumPhase } from "./RaftQuorumVisual";
+import { ArianeOverflowVisual, type ArianeOverflowPhase } from "./ArianeOverflowVisual";
+import { PolarizerStackVisual, type PolarizerPhase } from "./PolarizerStackVisual";
+import { CapacitiveTouchVisual, type CapacitiveTouchPhase } from "./CapacitiveTouch";
+import { ProximitySensorVisual, type ProximitySensorPhase } from "./ProximitySensorVisual";
+import { FaceIdDepthVisual, type FaceIdDepthPhase } from "./FaceIdDepthVisual";
+import { BgpRerouteVisual, type BgpReroutePhase } from "./BgpRerouteVisual";
+import { UsbPdNegotiationVisual, type UsbPdNegotiationPhase } from "./UsbPdNegotiationVisual";
+import { ConvolutionStencilVisual, type ConvolutionStencilPhase } from "./ConvolutionStencilVisual";
+import { GpuDataCenterVisual, type GpuDataCenterPhase } from "./GpuDataCenterVisual";
+import { MatrixMultiplyVisual, type MatrixMultiplyPhase } from "./MatrixMultiplyVisual";
+import { QuantizationLossVisual, type QuantizationLossPhase } from "./QuantizationLossVisual";
+import { ProgressiveImageScansVisual, type ProgressiveImageScansPhase } from "./ProgressiveImageScansVisual";
+import { WifiAirtimeVisual, type WifiAirtimePhase } from "./WifiAirtimeVisual";
+import { WifiSignalVsAirtimeVisual } from "./WifiSignalVsAirtimeVisual";
+import { WifiLoginVisual, type WifiLoginPhase } from "./WifiLoginVisual";
+import { WifiFourWayVisual, type WifiFourWayPhase } from "./WifiFourWayVisual";
+import { BluetoothHoppingVisual, type BluetoothHoppingPhase } from "./BluetoothHoppingVisual";
+import { FindNetworkVisual, type FindNetworkPhase } from "./FindNetworkVisual";
+import { RotatingKeyLockVisual, type RotatingKeyPhase } from "./RotatingKeyLockVisual";
+import { FileDeleteRecoveryVisual, type FileDeleteRecoveryPhase } from "./FileDeleteRecovery";
+import { BlockChainVisual, type BlockChainPhase } from "./BlockChainVisual";
+import { MempoolRbfVisual, type MempoolRbfPhase } from "./MempoolRbfVisual";
+import { DiffusionDenoiseVisual, type DiffusionDenoisePhase } from "./DiffusionDenoiseVisual";
+import { TlsHandshakeVisual, type TlsHandshakePhase } from "./TlsHandshakeVisual";
+import { BatterySeiGrowthVisual, type SeiPhase } from "./BatterySeiGrowth";
+import { BatteryChargeLimitVisual, type ChargeLimitPhase } from "./BatteryChargeLimitVisual";
+import { ColdBatteryVoltageDropVisual, type ColdBatteryPhase } from "./ColdBatteryVoltageDropVisual";
+import { IncognitoSessionVisual, type IncognitoSessionPhase } from "./IncognitoSessionVisual";
+import { ContextWindowVisual, type ContextWindowPhase } from "./ContextWindowVisual";
+import { AttentionCostVisual, type AttentionCostPhase } from "./AttentionCostVisual";
+import { MultiFrameStackVisual, type MultiFrameStackPhase } from "./MultiFrameStackVisual";
+import { OisStabilizationVisual, type OisStabilizationPhase } from "./OisStabilizationVisual";
+import { TotpWindowVisual, type TotpWindowPhase } from "./TotpWindowVisual";
+import { SpellDistanceVisual, type SpellDistancePhase } from "./SpellDistanceVisual";
+import { OperationalTransformVisual, type OperationalTransformPhase } from "./OperationalTransformVisual";
+import { RollingShutterVisual, type RollingShutterPhase } from "./RollingShutterVisual";
+import { MicrowaveDielectricVisual, type MicrowaveDielectricPhase } from "./MicrowaveDielectricVisual";
+import { MagnetronCavityVisual, type MagnetronCavityPhase } from "./MagnetronCavityVisual";
+import { HotwordSpottingVisual, type HotwordSpottingPhase } from "./HotwordSpottingVisual";
+import { HalvingScheduleVisual, type HalvingSchedulePhase } from "./HalvingScheduleVisual";
+import { TrafficSegmentVisual, type TrafficSegmentPhase } from "./TrafficSegmentVisual";
+import { RewardCheckVisual, type RewardCheckPhase } from "./RewardCheckVisual";
+import { DoubleRatchetVisual, type DoubleRatchetPhase } from "./DoubleRatchetVisual";
+import { NfcCardCoilVisual, type NfcCardCoilPhase } from "./NfcCardCoilVisual";
+import { NfcFieldResponseVisual, type NfcFieldResponsePhase } from "./NfcFieldResponseVisual";
+import { PowerResetSequenceVisual, type PowerResetPhase } from "./PowerResetSequenceVisual";
+import { SleepToRamVisual, type SleepToRamPhase } from "./SleepToRamVisual";
+import { ResetVectorVisual, type ResetVectorPhase } from "./ResetVectorVisual";
+import { AudioFingerprintVisual, type AudioFingerprintPhase } from "./AudioFingerprintVisual";
+import { EchoCancellationVisual, type EchoCancellationPhase } from "./EchoCancellationVisual";
+import { ActiveNoiseCancelVisual, type ActiveNoiseCancelPhase } from "./ActiveNoiseCancelVisual";
+import { InvertedIndexVisual, type InvertedIndexPhase } from "./InvertedIndexMergeVisual";
+import { ApkUpdateSignatureVisual, type ApkUpdateSignaturePhase } from "./ApkUpdateSignatureVisual";
 
 /* ──────────────────────────── расписание битов ──────────────────────────── */
 
@@ -70,6 +124,41 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
     if (beat.visual === "browser-click") impact = start + Math.round(dur * 0.55);
     if (beat.visual === "handshake") impact = start + 10;
     if (beat.visual === "title-slam") impact = start + 8;
+    if (beat.visual === "power-reset-sequence") {
+      const phase = beat.params?.phase as PowerResetPhase | undefined;
+      impact = start + Math.round(dur * (phase === "release" ? 0.62 : phase === "firmware" ? 0.68 : phase === "black-screen" ? 0.58 : 0.6));
+    }
+    if (beat.visual === "sleep-to-ram") {
+      const phase = beat.params?.phase as SleepToRamPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "lid" ? 0.68
+          : phase === "refresh" ? 0.72
+          : phase === "wake" ? 0.68
+          : phase === "resume" ? 0.72
+          : phase === "hibernate" ? 0.66
+          : 0.6
+      ));
+    }
+    if (beat.visual === "reset-vector-launch") {
+      const phase = beat.params?.phase as ResetVectorPhase | undefined;
+      impact = start + Math.round(dur * (phase === "postman" ? 0.62 : phase === "wow" ? 0.62 : phase === "address" ? 0.58 : phase === "handoff" ? 0.68 : 0.6));
+    }
+    if (beat.visual === "nfc-card-coil") {
+      const phase = beat.params?.phase as NfcCardCoilPhase | undefined;
+      impact = start + Math.round(dur * (phase === "tap" ? 0.62 : phase === "no-battery" ? 0.55 : 0.58));
+    }
+    if (beat.visual === "nfc-field-response") {
+      const phase = beat.params?.phase as NfcFieldResponsePhase | undefined;
+      impact = start + Math.round(dur * (phase === "off" ? 0.55 : phase === "power" ? 0.68 : phase === "load" ? 0.62 : phase === "reply" ? 0.7 : phase === "near" ? 0.6 : 0.58));
+    }
+    if (beat.visual === "spell-distance") {
+      const phase = beat.params?.phase as SpellDistancePhase | undefined;
+      impact = start + Math.round(dur * (phase === "typo" ? 0.62 : phase === "repair" ? 0.68 : phase === "rank" ? 0.72 : 0.64));
+    }
+    if (beat.visual === "inverted-index-merge") {
+      const phase = beat.params?.phase as InvertedIndexPhase | undefined;
+      impact = start + Math.round(dur * (phase === "intersect" ? 0.72 : phase === "lookup" ? 0.64 : 0.68));
+    }
     if (beat.visual === "password-leak") impact = start + Math.round(dur * 0.4);
     if (beat.visual === "hash-table") impact = start + Math.round(dur * 0.62);
     if (beat.visual === "minimal-perfect-hash") {
@@ -86,7 +175,24 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
     if (beat.visual === "proof-sequence") impact = start + Math.round(dur * 0.92);
     if (beat.visual === "fft-wave")
       impact = start + Math.round(dur * (beat.params?.phase === "square" ? 0.85 : 0.5));
+    if (beat.visual === "audio-fingerprint") {
+      const phase = beat.params?.phase as AudioFingerprintPhase | undefined;
+      impact = start + Math.round(dur * (phase === "vote" ? 0.72 : phase === "pair" ? 0.68 : phase === "map" ? 0.62 : phase === "peaks" ? 0.64 : 0.56));
+    }
+    if (beat.visual === "echo-cancellation") {
+      const phase = beat.params?.phase as EchoCancellationPhase | undefined;
+      impact = start + Math.round(dur * (phase === "subtract" ? 0.72 : phase === "loop" ? 0.66 : phase === "path" ? 0.64 : 0.58));
+    }
+    if (beat.visual === "active-noise-cancel") {
+      const phase = beat.params?.phase as ActiveNoiseCancelPhase | undefined;
+      impact = start + Math.round(dur * (phase === "antiphase" ? 0.68 : phase === "ear-zone" ? 0.72 : phase === "speech" ? 0.68 : phase === "swing" ? 0.64 : phase === "listen" ? 0.6 : 0.58));
+    }
     if (beat.visual === "qr-repair") impact = start + Math.round(dur * 0.6);
+    if (beat.visual === "qr-phone-scan") impact = start + Math.round(dur * 0.68);
+    if (beat.visual === "redundancy-note") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "repair" ? 0.68 : 0.58));
+    }
     if (beat.visual === "hll-estimate") impact = start + Math.round(dur * 0.58);
     if (beat.visual === "bloom-bitarray") impact = start + Math.round(dur * 0.72);
     if (beat.visual === "bloom-probe") impact = start + Math.round(dur * 0.55);
@@ -102,6 +208,7 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
     if (beat.visual === "hamming-word") impact = start + Math.round(dur * 0.58);
     if (beat.visual === "hamming-syndrome") impact = start + Math.round(dur * 0.64);
     if (beat.visual === "gps-relativity") impact = start + Math.round(dur * 0.62);
+    if (beat.visual === "gps-pseudorange") impact = start + Math.round(dur * 0.65);
     if (beat.visual === "mt-recovery") impact = start + Math.round(dur * 0.55);
     if (beat.visual === "orbit-fft-groups") {
       const phase = beat.params?.phase;
@@ -134,6 +241,10 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
       impact = start + Math.round(dur * (phase === "invariant" ? 0.65 : 0.58));
     }
     if (beat.visual === "counter") impact = start + Math.round(dur * 0.7);
+    if (beat.visual === "face-id-depth") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "darkness" ? 0.55 : phase === "dots" ? 0.62 : 0.58));
+    }
     if (beat.visual === "mincut-contract") {
       const phase = beat.params?.phase;
       impact = start + Math.round(dur * (phase === "branch" ? 0.65 : phase === "repeat" ? 0.72 : 0.55));
@@ -201,6 +312,270 @@ export const storySchedule = (scene: StoryProps, words: Word[], frames: number):
       impact = start + Math.round(dur * (phase === "formula" ? 0.58 : phase === "access" ? 0.62 : 0.55));
     }
     if (beat.visual === "raft-quorum") impact = start + Math.round(dur * 0.62);
+    if (beat.visual === "ariane-overflow") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "launch" ? 0.72 : phase === "cascade" ? 0.5 : 0.62));
+    }
+    if (beat.visual === "ai-hallucination") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "predict" ? 0.62 : phase === "bluff-score" ? 0.58 : phase === "fake-citation" ? 0.64 : phase === "verify" ? 0.62 : 0.6));
+    }
+    if (beat.visual === "password-hash") impact = start + Math.round(dur * 0.58);
+    if (beat.visual === "polarizer-stack") {
+      const phase = beat.params?.phase as PolarizerPhase | undefined;
+      impact = start + Math.round(dur * (phase === "crossed" || phase === "analogy" ? 0.68 : phase === "rotate" ? 0.72 : phase === "parallel" ? 0.65 : 0.58));
+    }
+    if (beat.visual === "digital-signature") impact = start + Math.round(dur * 0.58);
+    if (beat.visual === "apk-update-signature") {
+      const phase = beat.params?.phase as ApkUpdateSignaturePhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "store" ? 0.62
+          : phase === "clone" ? 0.66
+          : phase === "certificate" ? 0.62
+          : phase === "compare" ? 0.64
+          : phase === "reject" ? 0.7
+          : phase === "sign" ? 0.68
+          : phase === "verify" ? 0.68
+          : phase === "tamper" ? 0.62
+          : phase === "no-key" ? 0.66
+          : phase === "solarwinds" ? 0.7
+          : 0.66
+      ));
+    }
+    if (beat.visual === "capacitive-touch") impact = start + Math.round(dur * 0.58);
+    if (beat.visual === "proximity-sensor") {
+      const phase = beat.params?.phase as ProximitySensorPhase | undefined;
+      impact = start + Math.round(dur * (phase === "lock" ? 0.72 : phase === "threshold" ? 0.66 : phase === "emit" ? 0.6 : 0.55));
+    }
+    if (beat.visual === "bgp-reroute") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "break" ? 0.45 : phase === "withdraw" ? 0.55 : phase === "reroute" ? 0.62 : 0.68));
+    }
+    if (beat.visual === "usb-pd-negotiation") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "discover" ? 0.55 : phase === "capabilities" ? 0.62 : phase === "request" ? 0.58 : 0.68));
+    }
+    if (beat.visual === "convolution-stencil") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "input" ? 0.62 : phase === "scan" ? 0.58 : phase === "features" ? 0.6 : 0.64));
+    }
+    if (beat.visual === "gpu-data-center") {
+      const phase = beat.params?.phase as GpuDataCenterPhase | undefined;
+      impact = start + Math.round(dur * (phase === "queue" ? 0.66 : phase === "shards" ? 0.7 : phase === "parallel" ? 0.62 : phase === "scale" ? 0.6 : 0.58));
+    }
+    if (beat.visual === "matrix-multiply") {
+      const phase = beat.params?.phase as MatrixMultiplyPhase | undefined;
+      impact = start + Math.round(dur * (phase === "dot-product" ? 0.68 : phase === "repeat" ? 0.64 : phase === "workers" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "quantization-loss") {
+      const phase = beat.params?.phase as QuantizationLossPhase | undefined;
+      impact = start + Math.round(dur * (phase === "zero" ? 0.68 : phase === "tail" ? 0.72 : phase === "rebuild" ? 0.66 : phase === "quantize" ? 0.64 : phase === "copy" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "progressive-image-scans") {
+      const phase = beat.params?.phase as ProgressiveImageScansPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "blur" ? 0.56
+          : phase === "shapes" ? 0.62
+          : phase === "scans" ? 0.64
+          : phase === "tracing" ? 0.62
+          : phase === "details" ? 0.68
+          : phase === "blocks" ? 0.66
+          : phase === "sharp" ? 0.72
+          : 0.6
+      ));
+    }
+    if (beat.visual === "wifi-airtime") {
+      const phase = beat.params?.phase;
+      impact =
+        start +
+        Math.round(
+          dur *
+            (phase === "signal"
+              ? 0.6
+              : phase === "contention"
+              ? 0.62
+              : phase === "backoff"
+              ? 0.6
+              : phase === "airtime"
+              ? 0.6
+              : 0.55)
+        );
+    }
+    if (beat.visual === "wifi-login") {
+      const phase = beat.params?.phase as WifiLoginPhase | undefined;
+      impact = start + Math.round(dur * (phase === "air" ? 0.66 : 0.62));
+    }
+    if (beat.visual === "wifi-four-way") {
+      const phase = beat.params?.phase as WifiFourWayPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "messages" ? 0.72
+          : phase === "nonces" ? 0.66
+          : phase === "replay" ? 0.68
+          : phase === "mix" ? 0.7
+          : phase === "mic" ? 0.66
+          : phase === "check" ? 0.72
+          : phase === "complete" ? 0.7
+          : phase === "offline" ? 0.72
+          : 0.6
+      ));
+    }
+    if (beat.visual === "wifi-signal-vs-airtime") impact = start + Math.round(dur * 0.64);
+    if (beat.visual === "file-delete-recovery") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "overwrite" ? 0.62 : phase === "trim" ? 0.64 : phase === "cloud" ? 0.58 : phase === "recovered" ? 0.58 : 0.55));
+    }
+    if (beat.visual === "block-chain") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "confirm" ? 0.78 : phase === "tamper" ? 0.6 : 0.55));
+    }
+    if (beat.visual === "mempool-rbf") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "mined" ? 0.62 : phase === "rbf" ? 0.58 : 0.55));
+    }
+    if (beat.visual === "diffusion-denoise") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "glass" ? 0.58 : phase === "latent" ? 0.62 : phase === "ddim" ? 0.68 : phase === "prompt" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "tls-handshake") impact = start + Math.round(dur * 0.62);
+    if (beat.visual === "battery-sei-growth") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "sei-growth" ? 0.62 : phase === "resistance" ? 0.68 : phase === "high-voltage" ? 0.58 : 0.55));
+    }
+    if (beat.visual === "battery-charge-limit") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "heat" ? 0.62 : phase === "limit80" ? 0.58 : 0.55));
+    }
+    if (beat.visual === "cold-battery-voltage-drop") {
+      const phase = beat.params?.phase as ColdBatteryPhase | undefined;
+      impact = start + Math.round(dur * (phase === "drop" ? 0.68 : phase === "shutdown" ? 0.52 : phase === "resistance" ? 0.62 : 0.55));
+    }
+    if (beat.visual === "incognito-session") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "request" ? 0.55 : phase === "separate" ? 0.58 : phase === "storage" ? 0.62 : phase === "erase" ? 0.68 : phase === "no-signal" ? 0.65 : 0.58));
+    }
+    if (beat.visual === "context-window") {
+      const phase = beat.params?.phase;
+      impact =
+        start +
+        Math.round(
+          dur *
+            (phase === "evict"
+              ? 0.6
+              : phase === "why-big"
+              ? 0.6
+              : phase === "finite"
+              ? 0.64
+              : phase === "cut"
+              ? 0.58
+              : phase === "summary"
+              ? 0.6
+              : phase === "memory"
+              ? 0.62
+              : phase === "tokens"
+              ? 0.6
+              : phase === "stack"
+              ? 0.58
+              : 0.62)
+        );
+    }
+    if (beat.visual === "attention-cost") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "quadratic" ? 0.7 : 0.62));
+    }
+    if (beat.visual === "wallet-copy") {
+      const phase = beat.params?.phase;
+      impact = start + Math.round(dur * (phase === "double" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "multi-frame-stack") {
+      const phase = beat.params?.phase as MultiFrameStackPhase | undefined;
+      impact = start + Math.round(dur * (phase === "reject" ? 0.68 : phase === "capture" ? 0.55 : 0.62));
+    }
+    if (beat.visual === "ois-stabilization") {
+      const phase = beat.params?.phase as OisStabilizationPhase | undefined;
+      impact = start + Math.round(dur * (phase === "countermove" || phase === "actuator" ? 0.68 : phase === "hold" ? 0.72 : phase === "gyro" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "mail-queue") {
+      const phase = beat.params?.phase as MailQueuePhase | undefined;
+      impact = start + Math.round(dur * (phase === "retry" ? 0.66 : phase === "backoff" ? 0.64 : phase === "wait" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "mail-server-handoff") {
+      const phase = beat.params?.phase as MailServerHandoffPhase | undefined;
+      impact = start + Math.round(dur * (phase === "mailbox" ? 0.68 : phase === "relay" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "totp-window") {
+      const phase = beat.params?.phase as TotpWindowPhase | undefined;
+      impact = start + Math.round(dur * (phase === "hmac" ? 0.68 : phase === "match" ? 0.72 : phase === "mismatch" ? 0.7 : phase === "sealed-result" ? 0.62 : phase === "tolerance" ? 0.62 : phase === "skew" ? 0.58 : 0.58));
+    }
+    if (beat.visual === "bluetooth-hopping") {
+      const phase = beat.params?.phase as BluetoothHoppingPhase | undefined;
+      impact = start + Math.round(dur * (phase === "collision" ? 0.62 : phase === "hopping-collision" ? 0.7 : phase === "exclude" ? 0.66 : phase === "sync" ? 0.58 : 0.6));
+    }
+    if (beat.visual === "operational-transform") {
+      const phase = beat.params?.phase as OperationalTransformPhase | undefined;
+      impact = start + Math.round(dur * (phase === "shift" ? 0.72 : phase === "result" ? 0.7 : phase === "commands" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "rolling-shutter") {
+      const phase = beat.params?.phase as RollingShutterPhase | undefined;
+      impact = start + Math.round(dur * (phase === "scan" ? 0.62 : phase === "split" ? 0.65 : phase === "distort" ? 0.68 : 0.64));
+    }
+    if (beat.visual === "microwave-dielectric") {
+      const phase = beat.params?.phase as MicrowaveDielectricPhase | undefined;
+      impact = start + Math.round(dur * (phase === "dipoles" ? 0.7 : phase === "losses" ? 0.64 : phase === "afterheat" ? 0.62 : 0.58));
+    }
+    if (beat.visual === "magnetron-cavity") {
+      const phase = beat.params?.phase as MagnetronCavityPhase | undefined;
+      impact = start + Math.round(dur * (phase === "waveguide" ? 0.68 : phase === "resonance" ? 0.64 : 0.58));
+    }
+    if (beat.visual === "hotword-spotting") {
+      const phase = beat.params?.phase as HotwordSpottingPhase | undefined;
+      impact = start + Math.round(dur * (phase === "trigger" ? 0.72 : phase === "offline" ? 0.62 : phase === "features" ? 0.6 : 0.55));
+    }
+    if (beat.visual === "halving-schedule") {
+      const phase = beat.params?.phase as HalvingSchedulePhase | undefined;
+      impact = start + Math.round(dur * (phase === "tail" ? 0.72 : phase === "halve" ? 0.64 : phase === "interval" ? 0.58 : 0.55));
+    }
+    if (beat.visual === "traffic-segment") {
+      const phase = beat.params?.phase as TrafficSegmentPhase | undefined;
+      impact = start + Math.round(dur * (phase === "ahead" ? 0.58 : phase === "phones" ? 0.56 : phase === "points" ? 0.64 : phase === "aggregate" ? 0.68 : phase === "status" ? 0.62 : 0.66));
+    }
+    if (beat.visual === "reward-check") {
+      const phase = beat.params?.phase as RewardCheckPhase | undefined;
+      impact = start + Math.round(dur * (phase === "reject" ? 0.68 : phase === "consensus" ? 0.7 : phase === "coinbase" ? 0.62 : phase === "nodes" ? 0.64 : phase === "rules" ? 0.58 : 0.6));
+    }
+    if (beat.visual === "find-network") {
+      const phase = beat.params?.phase as FindNetworkPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "network" ? 0.72
+          : phase === "cloud" ? 0.68
+          : phase === "anonymous" ? 0.66
+          : phase === "point" ? 0.64
+          : phase === "heard" ? 0.62
+          : 0.58
+      ));
+    }
+    if (beat.visual === "rotating-key-lock") {
+      const phase = beat.params?.phase as RotatingKeyPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "seal" ? 0.7
+          : phase === "neighbor" ? 0.68
+          : phase === "owner" ? 0.72
+          : 0.62
+      ));
+    }
+    if (beat.visual === "double-ratchet") {
+      const phase = beat.params?.phase as DoubleRatchetPhase | undefined;
+      impact = start + Math.round(dur * (
+        phase === "ciphertext" ? 0.66
+          : phase === "derive" ? 0.68
+          : phase === "advance" ? 0.64
+          : phase === "encrypt" ? 0.68
+          : phase === "decrypt" ? 0.72
+          : phase === "server" ? 0.62
+          : phase === "metadata" ? 0.66
+          : phase === "backup" ? 0.64
+          : 0.58
+      ));
+    }
     return { beat, start, end, impact };
   });
 };
@@ -220,6 +595,38 @@ export const storySfx = (
     if (s.beat.visual === "handshake")
       events.push({ frame: s.impact, sound: "slam" }, { frame: s.impact + 2, sound: "ding" });
     if (s.beat.visual === "title-slam") events.push({ frame: s.impact, sound: "slam" });
+    if (s.beat.visual === "power-reset-sequence") {
+      const phase = s.beat.params?.phase as PowerResetPhase | undefined;
+      const sound = phase === "release" ? "slam" : phase === "firmware" ? "ding" : phase === "black-screen" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "sleep-to-ram") {
+      const phase = s.beat.params?.phase as SleepToRamPhase | undefined;
+      const sound = phase === "lid" ? "slam" : phase === "refresh" ? "click" : phase === "wake" ? "pop" : phase === "resume" ? "ding" : phase === "hibernate" ? "whoosh" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "reset-vector-launch") {
+      const phase = s.beat.params?.phase as ResetVectorPhase | undefined;
+      const sound = phase === "wow" || phase === "handoff" ? "ding" : phase === "postman" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "nfc-card-coil") {
+      const phase = s.beat.params?.phase as NfcCardCoilPhase | undefined;
+      events.push({ frame: s.impact, sound: phase === "tap" ? "pop" : phase === "no-battery" ? "ding" : "click" });
+    }
+    if (s.beat.visual === "nfc-field-response") {
+      const phase = s.beat.params?.phase as NfcFieldResponsePhase | undefined;
+      const sound = phase === "off" ? "pop" : phase === "field" ? "whoosh" : phase === "power" || phase === "reply" ? "ding" : phase === "load" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "spell-distance") {
+      const phase = s.beat.params?.phase as SpellDistancePhase | undefined;
+      events.push({ frame: s.impact, sound: phase === "repair" || phase === "rank" ? "ding" : phase === "typo" ? "click" : "pop" });
+    }
+    if (s.beat.visual === "inverted-index-merge") {
+      const phase = s.beat.params?.phase as InvertedIndexPhase | undefined;
+      events.push({ frame: s.impact, sound: phase === "intersect" ? "ding" : phase === "lookup" ? "click" : "pop" });
+    }
     if (s.beat.visual === "password-leak") events.push({ frame: s.impact, sound: "click" });
     if (s.beat.visual === "hash-table") events.push({ frame: s.impact, sound: "click" });
     if (s.beat.visual === "minimal-perfect-hash") {
@@ -237,10 +644,29 @@ export const storySfx = (
     if (s.beat.visual === "proof-sequence") events.push({ frame: s.impact, sound: "ding" });
     if (s.beat.visual === "fft-wave")
       events.push({ frame: s.impact, sound: s.beat.params?.phase === "fft" ? "whoosh" : "pop" });
+    if (s.beat.visual === "audio-fingerprint") {
+      const phase = s.beat.params?.phase as AudioFingerprintPhase | undefined;
+      const sound = phase === "vote" ? "slam" : phase === "pair" ? "ding" : phase === "map" ? "whoosh" : phase === "peaks" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "echo-cancellation") {
+      const phase = s.beat.params?.phase as EchoCancellationPhase | undefined;
+      const sound = phase === "loop" ? "slam" : phase === "subtract" ? "ding" : phase === "path" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "active-noise-cancel") {
+      const phase = s.beat.params?.phase as ActiveNoiseCancelPhase | undefined;
+      const sound = phase === "ear-zone" ? "ding" : phase === "antiphase" ? "whoosh" : phase === "speech" ? "click" : phase === "swing" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
     if (s.beat.visual === "qr-repair") {
       const ph = s.beat.params?.phase;
       const sound = ph === "restore" ? "ding" : ph === "encode" ? "click" : "pop";
       events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "qr-phone-scan") events.push({ frame: s.impact, sound: "ding" });
+    if (s.beat.visual === "redundancy-note") {
+      events.push({ frame: s.impact, sound: s.beat.params?.phase === "repair" ? "ding" : "pop" });
     }
     if (s.beat.visual === "hll-estimate") events.push({ frame: s.impact, sound: "pop" });
     if (s.beat.visual === "bloom-bitarray") events.push({ frame: s.impact, sound: "ding" });
@@ -265,6 +691,9 @@ export const storySfx = (
       const ph = s.beat.params?.phase;
       const sound = ph === "factory" ? "click" : ph === "balance" ? "ding" : "pop";
       events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "gps-pseudorange") {
+      events.push({ frame: s.impact, sound: "pop" });
     }
     if (s.beat.visual === "mt-recovery") {
       events.push({ frame: s.impact, sound: "ding" });
@@ -304,6 +733,11 @@ export const storySfx = (
     if (s.beat.visual === "counter") {
       const ph = s.beat.params?.phase;
       const sound = ph === "tradeoff" || ph === "logarithm" ? "ding" : ph === "exact" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "face-id-depth") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "darkness" ? "pop" : ph === "dots" ? "ding" : "pop";
       events.push({ frame: s.impact, sound });
     }
     if (s.beat.visual === "mincut-contract") {
@@ -394,6 +828,258 @@ export const storySfx = (
       events.push({ frame: s.impact, sound: ph === "formula" || ph === "access" ? "ding" : "pop" });
     }
     if (s.beat.visual === "raft-quorum") events.push({ frame: s.impact, sound: "pop" });
+    if (s.beat.visual === "ariane-overflow") {
+      const phase = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: phase === "cascade" ? "slam" : phase === "launch" ? "whoosh" : "pop" });
+    }
+    if (s.beat.visual === "ai-hallucination") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "fake-citation" ? "slam" : phase === "verify" ? "ding" : phase === "bluff-score" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "password-hash") {
+      const phase = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: phase === "verify" ? "ding" : "pop" });
+    }
+    if (s.beat.visual === "polarizer-stack") {
+      const phase = s.beat.params?.phase as PolarizerPhase | undefined;
+      const sound = phase === "crossed" || phase === "analogy" ? "slam" : phase === "parallel" ? "ding" : phase === "rotate" ? "whoosh" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "digital-signature") {
+      const phase = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: phase === "tamper" ? "slam" : phase === "verify" ? "ding" : "pop" });
+    }
+    if (s.beat.visual === "apk-update-signature") {
+      const phase = s.beat.params?.phase as ApkUpdateSignaturePhase | undefined;
+      const sound = phase === "tamper" || phase === "no-key" || phase === "reject" || phase === "boundary"
+        ? "slam"
+        : phase === "verify" || phase === "compare" || phase === "solarwinds"
+        ? "ding"
+        : phase === "store" || phase === "certificate"
+        ? "click"
+        : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "capacitive-touch") {
+      const phase = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: phase === "touch" || phase === "glove" ? "pop" : "ding" });
+    }
+    if (s.beat.visual === "proximity-sensor") {
+      const phase = s.beat.params?.phase as ProximitySensorPhase | undefined;
+      const sound = phase === "lock" ? "slam" : phase === "threshold" ? "ding" : phase === "emit" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "bgp-reroute") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "break" ? "slam" : phase === "withdraw" ? "whoosh" : phase === "reroute" ? "pop" : "ding";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "usb-pd-negotiation") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "discover" ? "pop" : phase === "capabilities" ? "click" : phase === "request" ? "pop" : "ding";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "convolution-stencil") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "input" ? "pop" : phase === "scan" ? "click" : phase === "features" ? "ding" : "whoosh";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "gpu-data-center") {
+      const phase = s.beat.params?.phase as GpuDataCenterPhase | undefined;
+      const sound = phase === "queue" ? "slam" : phase === "shards" ? "ding" : phase === "parallel" ? "whoosh" : phase === "scale" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "matrix-multiply") {
+      const phase = s.beat.params?.phase as MatrixMultiplyPhase | undefined;
+      const sound = phase === "dot-product" ? "ding" : phase === "repeat" ? "whoosh" : phase === "workers" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "quantization-loss") {
+      const phase = s.beat.params?.phase as QuantizationLossPhase | undefined;
+      const sound = phase === "zero" || phase === "tail" ? "slam" : phase === "rebuild" ? "ding" : phase === "quantize" ? "pop" : phase === "coefficients" ? "click" : "whoosh";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "progressive-image-scans") {
+      const phase = s.beat.params?.phase as ProgressiveImageScansPhase | undefined;
+      const sound = phase === "sharp" || phase === "details" ? "ding" : phase === "blocks" ? "slam" : phase === "scans" || phase === "tracing" ? "whoosh" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "wifi-airtime") {
+      const phase = s.beat.params?.phase;
+      const sound =
+        phase === "backoff" || phase === "anomaly"
+          ? "slam"
+          : phase === "airtime"
+          ? "ding"
+          : phase === "contention"
+          ? "pop"
+          : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "wifi-login") {
+      const phase = s.beat.params?.phase as WifiLoginPhase | undefined;
+      events.push({ frame: s.impact, sound: phase === "air" ? "whoosh" : "click" });
+    }
+    if (s.beat.visual === "wifi-four-way") {
+      const phase = s.beat.params?.phase as WifiFourWayPhase | undefined;
+      const sound = phase === "replay" || phase === "offline"
+        ? "slam"
+        : phase === "check" || phase === "complete"
+        ? "ding"
+        : phase === "nonces"
+        ? "whoosh"
+        : phase === "mic"
+        ? "click"
+        : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "wifi-signal-vs-airtime") events.push({ frame: s.impact, sound: "ding" });
+    if (s.beat.visual === "file-delete-recovery") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "overwrite" ? "slam" : phase === "trim" ? "pop" : phase === "cloud" ? "ding" : phase === "recovered" ? "ding" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "block-chain") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "confirm" ? "ding" : phase === "tamper" ? "slam" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "mempool-rbf") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "mined" ? "ding" : phase === "rbf" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "diffusion-denoise") {
+      const phase = s.beat.params?.phase;
+      const sound = phase === "glass" ? "whoosh" : phase === "latent" ? "ding" : phase === "ddim" ? "pop" : phase === "denoise" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "tls-handshake") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "certificate" ? "pop" : ph === "derive" ? "ding" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "battery-sei-growth") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "sei-growth" ? "pop" : ph === "resistance" ? "slam" : ph === "high-voltage" ? "ding" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "battery-charge-limit") {
+      const ph = s.beat.params?.phase;
+      const sound = ph === "heat" ? "slam" : ph === "limit80" ? "ding" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "cold-battery-voltage-drop") {
+      const ph = s.beat.params?.phase as ColdBatteryPhase | undefined;
+      const sound = ph === "shutdown" ? "slam" : ph === "drop" ? "ding" : ph === "resistance" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "context-window") {
+      const ph = s.beat.params?.phase;
+      const sound =
+        ph === "evict" || ph === "finite" || ph === "cut"
+          ? "slam"
+          : ph === "desk" || ph === "why-big"
+          ? "pop"
+          : ph === "memory"
+          ? "ding"
+          : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "attention-cost") {
+      const ph = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: ph === "quadratic" ? "slam" : "pop" });
+    }
+    if (s.beat.visual === "wallet-copy") {
+      const ph = s.beat.params?.phase;
+      events.push({ frame: s.impact, sound: ph === "double" ? "slam" : "pop" });
+    }
+    if (s.beat.visual === "multi-frame-stack") {
+      const ph = s.beat.params?.phase as MultiFrameStackPhase | undefined;
+      const sound = ph === "reject" ? "slam" : ph === "average" ? "ding" : ph === "align" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "ois-stabilization") {
+      const ph = s.beat.params?.phase as OisStabilizationPhase | undefined;
+      const sound = ph === "countermove" || ph === "actuator" ? "slam" : ph === "hold" ? "ding" : ph === "gyro" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "mail-queue") {
+      const ph = s.beat.params?.phase as MailQueuePhase | undefined;
+      const sound = ph === "retry" ? "slam" : ph === "backoff" ? "click" : ph === "wait" ? "ding" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "mail-server-handoff") {
+      const ph = s.beat.params?.phase as MailServerHandoffPhase | undefined;
+      const sound = ph === "mailbox" ? "ding" : ph === "relay" ? "whoosh" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "totp-window") {
+      const ph = s.beat.params?.phase as TotpWindowPhase | undefined;
+      const sound = ph === "mismatch" || (ph === "tolerance" && s.beat.params?.wide === true) ? "slam" : ph === "hmac" || ph === "match" || ph === "sealed-result" ? "ding" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "bluetooth-hopping") {
+      const ph = s.beat.params?.phase as BluetoothHoppingPhase | undefined;
+      const sound = ph === "collision" || ph === "hopping-collision" ? "slam" : ph === "exclude" ? "ding" : ph === "hopping" ? "whoosh" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "operational-transform") {
+      const ph = s.beat.params?.phase as OperationalTransformPhase | undefined;
+      const sound = ph === "shift" ? "slam" : ph === "result" ? "ding" : ph === "insert" || ph === "commands" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "rolling-shutter") {
+      const ph = s.beat.params?.phase as RollingShutterPhase | undefined;
+      const sound = ph === "distort" ? "slam" : ph === "compare" ? "ding" : ph === "scan" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "microwave-dielectric") {
+      const ph = s.beat.params?.phase as MicrowaveDielectricPhase | undefined;
+      const sound = ph === "afterheat" || ph === "losses" ? "ding" : ph === "dipoles" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "magnetron-cavity") {
+      const ph = s.beat.params?.phase as MagnetronCavityPhase | undefined;
+      const sound = ph === "waveguide" ? "whoosh" : ph === "resonance" ? "ding" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "hotword-spotting") {
+      const ph = s.beat.params?.phase as HotwordSpottingPhase | undefined;
+      const sound = ph === "trigger" ? "slam" : ph === "offline" ? "ding" : ph === "features" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "halving-schedule") {
+      const ph = s.beat.params?.phase as HalvingSchedulePhase | undefined;
+      const sound = ph === "tail" ? "ding" : ph === "halve" ? "slam" : ph === "interval" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "traffic-segment") {
+      const ph = s.beat.params?.phase as TrafficSegmentPhase | undefined;
+      const sound = ph === "delay" ? "slam" : ph === "aggregate" || ph === "status" ? "ding" : ph === "points" ? "click" : "pop";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "reward-check") {
+      const ph = s.beat.params?.phase as RewardCheckPhase | undefined;
+      const sound = ph === "reject" || ph === "consensus" ? "slam" : ph === "coinbase" || ph === "nodes" ? "ding" : ph === "rules" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "find-network") {
+      const ph = s.beat.params?.phase as FindNetworkPhase | undefined;
+      const sound = ph === "network" ? "whoosh" : ph === "cloud" || ph === "anonymous" ? "ding" : ph === "point" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "rotating-key-lock") {
+      const ph = s.beat.params?.phase as RotatingKeyPhase | undefined;
+      const sound = ph === "seal" || ph === "neighbor" ? "slam" : ph === "owner" ? "ding" : "whoosh";
+      events.push({ frame: s.impact, sound });
+    }
+    if (s.beat.visual === "double-ratchet") {
+      const ph = s.beat.params?.phase as DoubleRatchetPhase | undefined;
+      const sound = ph === "ciphertext" || ph === "server" ? "slam" : ph === "decrypt" || ph === "metadata" ? "ding" : ph === "advance" || ph === "encrypt" ? "pop" : "click";
+      events.push({ frame: s.impact, sound });
+    }
   }
   return events;
 };
@@ -1038,6 +1724,957 @@ const XorFilterVisual: React.FC<{
   return null;
 };
 
+type AiHallucinationPhase = "predict" | "bluff-score" | "fake-citation" | "verify";
+
+/** LLM галлюцинация буквально: предсказание следующего слова, награда за блеф, выдуманная цитата и проверка источников. */
+const AiHallucinationVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: AiHallucinationPhase;
+}> = ({ local, fps, impactLocal, phase = "predict" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const reveal = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 2 };
+  const panel = (color: string): React.CSSProperties => ({
+    borderRadius: 24,
+    background: `${theme.panel}E8`,
+    border: `3px solid ${color}66`,
+    boxShadow: `0 0 42px ${color}20`,
+  });
+  const headerTitle: Record<AiHallucinationPhase, string> = {
+    predict: "LLM · УГАДЫВАЕТ СЛЕДУЮЩЕЕ СЛОВО",
+    "bluff-score": "ОЦЕНКА · БЛЕФ ВЫГОДНЕЕ ПАУЗЫ",
+    "fake-citation": "ВЫДУМАННОЕ ДЕЛО · СУД",
+    verify: "ПРОВЕРКА · НЕ ВЕРЬ ТОНУ",
+  };
+  const header = (
+    <div
+      style={{
+        position: "absolute",
+        left: W / 2,
+        top: 265,
+        transform: "translateX(-50%)",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        color: theme.subtext,
+        fontSize: 24,
+        whiteSpace: "nowrap",
+        opacity: enter,
+        ...mono,
+      }}
+    >
+      <IconGlyph
+        name={phase === "predict" ? "bot" : phase === "bluff-score" ? "scale" : phase === "fake-citation" ? "gavel" : "search-check"}
+        size={28}
+        color={phase === "fake-citation" ? theme.danger : phase === "verify" ? theme.success : theme.accent2}
+        strokeWidth={1.8}
+      />
+      <span>{headerTitle[phase]}</span>
+    </div>
+  );
+
+  if (phase === "predict") {
+    const candidates = [
+      { word: "15 марта", pct: 42, color: theme.accent, best: true },
+      { word: "вчера", pct: 18, color: theme.subtext, best: false },
+      { word: "не знаю", pct: 5, color: theme.panelBorder, best: false },
+    ];
+    return (
+      <>
+        {header}
+        <div
+          style={{
+            position: "absolute",
+            left: 76,
+            right: 76,
+            top: 360,
+            height: 210,
+            ...panel(theme.accent),
+            opacity: enter,
+            transform: `translateY(${(1 - enter) * 40}px)`,
+            padding: "22px 26px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 12, color: theme.subtext, fontFamily: theme.mono, fontSize: 22 }}>
+            <IconGlyph name="message-circle" size={24} color={theme.accent} strokeWidth={1.8} />
+            ты: День рождения кота?
+          </div>
+          <div
+            style={{
+              marginTop: 18,
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              background: "#0D1420",
+              borderRadius: 16,
+              padding: "14px 18px",
+              border: `2px solid ${theme.panelBorder}`,
+            }}
+          >
+            <IconGlyph name="bot" size={30} color={theme.accent2} strokeWidth={1.8} />
+            <span style={{ fontFamily: theme.font, fontWeight: 800, fontSize: 28, color: theme.text }}>Кот родился</span>
+            <span
+              style={{
+                marginLeft: 6,
+                padding: "6px 14px",
+                borderRadius: 999,
+                background: `${theme.accent}22`,
+                border: `2px dashed ${theme.accent}99`,
+                color: theme.accent,
+                fontFamily: theme.mono,
+                fontSize: 24,
+                fontWeight: 800,
+              }}
+            >
+              …
+            </span>
+            <span style={{ fontFamily: theme.mono, fontSize: 20, color: theme.subtext, marginLeft: 6 }}>след. слово</span>
+          </div>
+          <div style={{ marginTop: 14, fontFamily: theme.mono, fontSize: 19, color: theme.subtext, letterSpacing: 1 }}>МИЛЛИАРДЫ ТЕКСТОВ → ВЕРОЯТНОСТЬ</div>
+        </div>
+        <div style={{ position: "absolute", left: 76, right: 76, top: 640, display: "flex", flexDirection: "column", gap: 14 }}>
+          {candidates.map((c, i) => {
+            const p = spring({ frame: Math.max(0, local - i * 6), fps, config: { damping: 14, mass: 0.75 } });
+            const active = c.best && local >= impactLocal;
+            return (
+              <div
+                key={c.word}
+                style={{
+                  height: 84,
+                  borderRadius: 18,
+                  background: active ? `${theme.accent}18` : theme.panel,
+                  border: `3px solid ${active ? theme.accent : c.color}88`,
+                  display: "flex",
+                  alignItems: "center",
+                  padding: "0 18px",
+                  gap: 14,
+                  opacity: enter * p,
+                  transform: `translateY(${(1 - p) * 28}px)`,
+                  boxShadow: active ? `0 0 32px ${theme.accent}44` : "none",
+                }}
+              >
+                <div style={{ flex: 1, fontFamily: theme.font, fontWeight: 800, fontSize: 30, color: active ? theme.accent : theme.text }}>{c.word}</div>
+                <div style={{ width: 170, height: 14, borderRadius: 999, background: theme.panelBorder, overflow: "hidden" }}>
+                  <div
+                    style={{
+                      width: `${c.pct}%`,
+                      height: "100%",
+                      borderRadius: 999,
+                      background: c.color,
+                      transform: `scaleX(${p})`,
+                      transformOrigin: "left",
+                    }}
+                  />
+                </div>
+                <div style={{ width: 72, textAlign: "right", fontFamily: theme.mono, fontWeight: 800, fontSize: 26, color: c.color }}>{c.pct}%</div>
+                {active ? <IconGlyph name="sparkles" size={26} color={theme.accent} strokeWidth={1.8} /> : null}
+              </div>
+            );
+          })}
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 970,
+            transform: `translateX(-50%) scale(${0.85 + reveal * 0.15})`,
+            padding: "14px 26px",
+            borderRadius: 999,
+            background: `${theme.accent}18`,
+            border: `2px solid ${theme.accent}99`,
+            color: theme.accent,
+            fontFamily: theme.mono,
+            fontSize: 24,
+            fontWeight: 800,
+            opacity: enter * reveal,
+            whiteSpace: "nowrap",
+          }}
+        >
+          ДОДУМЫВАЕТ РЕДКИЙ ФАКТ
+        </div>
+        <PulseRing x={W / 2} y={795} triggerFrame={impactLocal} tone="accent" size={200} />
+      </>
+    );
+  }
+
+  if (phase === "bluff-score") {
+    const bluffP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+    return (
+      <>
+        {header}
+        <div style={{ position: "absolute", left: 76, right: 76, top: 370, display: "flex", gap: 20, opacity: enter }}>
+          <div style={{ flex: 1, height: 380, ...panel(theme.subtext), textAlign: "center", paddingTop: 28, opacity: 0.95 }}>
+            <div style={{ ...mono, fontSize: 22, color: theme.subtext }}>ПУСТОЙ ОТВЕТ</div>
+            <div
+              style={{
+                margin: "22px auto 0",
+                width: 160,
+                height: 92,
+                borderRadius: 18,
+                border: `3px dashed ${theme.subtext}`,
+                background: `${theme.subtext}12`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: theme.subtext,
+                fontFamily: theme.mono,
+                fontSize: 40,
+                fontWeight: 800,
+              }}
+            >
+              —
+            </div>
+            <div style={{ marginTop: 22, fontFamily: theme.font, fontWeight: 800, fontSize: 42, color: theme.subtext }}>0</div>
+            <div style={{ ...mono, fontSize: 20, color: theme.subtext, marginTop: 6 }}>БАЛЛОВ ВСЕГДА</div>
+          </div>
+          <div
+            style={{
+              flex: 1,
+              height: 380,
+              ...panel(theme.warning),
+              textAlign: "center",
+              paddingTop: 28,
+              transform: `scale(${1 + bluffP * 0.04})`,
+              boxShadow: `0 0 42px ${theme.warning}33`,
+            }}
+          >
+            <div style={{ ...mono, fontSize: 22, color: theme.warning }}>УГАДАЛ</div>
+            <div
+              style={{
+                margin: "22px auto 0",
+                width: 160,
+                height: 92,
+                borderRadius: 18,
+                border: `3px solid ${theme.warning}`,
+                background: `${theme.warning}18`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: theme.warning,
+                fontFamily: theme.mono,
+                fontSize: 38,
+                fontWeight: 800,
+                boxShadow: `0 0 22px ${theme.warning}55`,
+              }}
+            >
+              ? → ✓
+            </div>
+            <div style={{ marginTop: 22, fontFamily: theme.font, fontWeight: 800, fontSize: 42, color: theme.warning }}>+1</div>
+            <div style={{ ...mono, fontSize: 20, color: theme.warning, marginTop: 6 }}>ЕСЛИ ПОВЕЗЁТ</div>
+          </div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 820,
+            transform: `translateX(-50%) scale(${0.82 + bluffP * 0.18})`,
+            padding: "16px 28px",
+            borderRadius: 999,
+            background: `${theme.warning}18`,
+            border: `2px solid ${theme.warning}99`,
+            color: theme.warning,
+            fontFamily: theme.font,
+            fontWeight: 800,
+            fontSize: 30,
+            opacity: enter * (0.35 + bluffP * 0.65),
+            whiteSpace: "nowrap",
+          }}
+        >
+          БЛЕФОВАТЬ ВЫГОДНЕЕ · «НЕ ЗНАЮ» = 0
+        </div>
+        <div style={{ position: "absolute", left: W / 2, top: 970, transform: "translateX(-50%)", ...mono, fontSize: 22, color: theme.subtext, opacity: enter }}>
+          МОДЕЛЬ ЗАПОМИНАЕТ СТРАТЕГИЮ
+        </div>
+        <PulseRing x={W / 2 + 220} y={560} triggerFrame={impactLocal} tone="warning" size={170} />
+      </>
+    );
+  }
+
+  if (phase === "fake-citation") {
+    const stampP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 11, mass: 0.7 } });
+    return (
+      <>
+        {header}
+        <div
+          style={{
+            position: "absolute",
+            left: 76,
+            right: 76,
+            top: 370,
+            height: 320,
+            ...panel(theme.accent2),
+            opacity: enter,
+            transform: `translateY(${(1 - enter) * 40}px)`,
+            padding: "22px 24px",
+            overflow: "hidden",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 12, color: theme.subtext, fontFamily: theme.mono, fontSize: 20 }}>
+            <IconGlyph name="bot" size={22} color={theme.accent2} strokeWidth={1.8} />
+            ChatGPT · ответ
+            <span style={{ marginLeft: "auto", padding: "4px 10px", borderRadius: 999, background: `${theme.accent2}18`, border: `1px solid ${theme.accent2}66`, fontSize: 18 }}>уверенно</span>
+          </div>
+          <div
+            style={{
+              marginTop: 18,
+              background: "#0D1420",
+              borderRadius: 16,
+              padding: "18px 18px",
+              border: `2px solid ${theme.panelBorder}`,
+            }}
+          >
+            <div style={{ fontFamily: theme.mono, fontSize: 22, color: theme.text, lineHeight: 1.35, fontWeight: 700 }}>
+              Varghese v. China Southern Airlines,
+              <br />
+              925 F.3d 1339 (S.D.N.Y. 2023)
+            </div>
+            <div style={{ marginTop: 10, fontFamily: theme.font, fontSize: 22, color: theme.subtext }}>ещё 5 дел · все выглядят правдоподобно</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              right: 18,
+              top: 118,
+              transform: `rotate(-14deg) scale(${0.7 + stampP * 0.3})`,
+              padding: "10px 18px",
+              borderRadius: 12,
+              border: `3px solid ${theme.danger}`,
+              background: `${theme.danger}18`,
+              color: theme.danger,
+              fontFamily: theme.font,
+              fontWeight: 800,
+              fontSize: 28,
+              letterSpacing: 2,
+              opacity: stampP,
+              boxShadow: `0 0 28px ${theme.danger}66`,
+            }}
+          >
+            ВЫДУМАНО
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 76, right: 76, top: 730, display: "flex", gap: 18, opacity: enter }}>
+          <div style={{ flex: 1, height: 180, ...panel(theme.danger), display: "flex", alignItems: "center", gap: 16, padding: "0 22px" }}>
+            <IconGlyph name="gavel" size={44} color={theme.danger} strokeWidth={1.8} />
+            <div>
+              <div style={{ fontFamily: theme.font, fontWeight: 800, fontSize: 30, color: theme.danger }}>Нью-Йорк · суд</div>
+              <div style={{ fontFamily: theme.mono, fontSize: 20, color: theme.subtext, marginTop: 4 }}>6 дел не нашлись</div>
+            </div>
+          </div>
+          <div
+            style={{
+              flex: 1,
+              height: 180,
+              ...panel(theme.warning),
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              padding: "0 22px",
+              transform: `scale(${0.85 + stampP * 0.15})`,
+              opacity: 0.4 + stampP * 0.6,
+            }}
+          >
+            <IconGlyph name="badge-dollar-sign" size={44} color={theme.warning} strokeWidth={1.8} />
+            <div>
+              <div style={{ fontFamily: theme.font, fontWeight: 800, fontSize: 30, color: theme.warning }}>$5 000</div>
+              <div style={{ fontFamily: theme.mono, fontSize: 20, color: theme.subtext, marginTop: 4 }}>штраф адвокату</div>
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 980,
+            transform: `translateX(-50%) scale(${0.82 + stampP * 0.18})`,
+            padding: "12px 24px",
+            borderRadius: 999,
+            background: `${theme.danger}14`,
+            border: `2px solid ${theme.danger}88`,
+            color: theme.danger,
+            fontFamily: theme.mono,
+            fontSize: 22,
+            fontWeight: 800,
+            opacity: stampP,
+            whiteSpace: "nowrap",
+          }}
+        >
+          УВЕРЕННЫЙ ТОН ≠ ПРАВДА
+        </div>
+        <PulseRing x={W - 170} y={530} triggerFrame={impactLocal} tone="danger" size={180} />
+      </>
+    );
+  }
+
+  // verify
+  const checkP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+  const items = [
+    { label: "цитаты", icon: "quote" as const, ok: false },
+    { label: "цифры", icon: "hash" as const, ok: false },
+    { label: "ссылки", icon: "link-2" as const, ok: true },
+  ];
+  return (
+    <>
+      {header}
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2,
+          top: 360,
+          transform: "translateX(-50%)",
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          padding: "12px 20px",
+          borderRadius: 999,
+          background: `${theme.success}14`,
+          border: `2px solid ${theme.success}88`,
+          color: theme.success,
+          fontFamily: theme.mono,
+          fontSize: 22,
+          fontWeight: 800,
+          opacity: enter,
+        }}
+      >
+        <IconGlyph name="search" size={22} color={theme.success} strokeWidth={1.8} />
+        ПОИСК
+        <span style={{ width: 52, height: 30, borderRadius: 999, background: theme.success, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 4 }}>
+          <span style={{ width: 22, height: 22, borderRadius: "50%", background: "#fff" }} />
+        </span>
+        ВКЛ
+      </div>
+      <div style={{ position: "absolute", left: 76, right: 76, top: 450, display: "flex", flexDirection: "column", gap: 14, opacity: enter }}>
+        {items.map((it, i) => {
+          const p = spring({ frame: Math.max(0, local - i * 7), fps, config: { damping: 14, mass: 0.75 } });
+          const showCheck = local >= impactLocal;
+          return (
+            <div
+              key={it.label}
+              style={{
+                height: 112,
+                borderRadius: 20,
+                background: theme.panel,
+                border: `3px solid ${showCheck ? (it.ok ? theme.success : theme.danger) + "66" : theme.panelBorder}`,
+                display: "flex",
+                alignItems: "center",
+                padding: "0 22px",
+                gap: 16,
+                opacity: enter * p,
+                transform: `translateY(${(1 - p) * 28}px)`,
+              }}
+            >
+              <IconGlyph name={it.icon} size={34} color={showCheck ? (it.ok ? theme.success : theme.danger) : theme.subtext} strokeWidth={1.8} />
+              <span style={{ flex: 1, fontFamily: theme.font, fontWeight: 800, fontSize: 30, color: theme.text }}>{it.label}</span>
+              <span style={{ fontFamily: theme.mono, fontSize: 20, color: theme.subtext }}>проверь</span>
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: "50%",
+                  background: showCheck ? (it.ok ? `${theme.success}18` : `${theme.danger}18`) : `${theme.subtext}12`,
+                  border: `3px solid ${showCheck ? (it.ok ? theme.success : theme.danger) : theme.subtext}99`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: showCheck ? checkP : 0.7,
+                  transform: `scale(${showCheck ? 0.7 + checkP * 0.3 : 1})`,
+                }}
+              >
+                <IconGlyph
+                  name={it.ok ? "check" : "x"}
+                  size={28}
+                  color={showCheck ? (it.ok ? theme.success : theme.danger) : theme.subtext}
+                  strokeWidth={2.2}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2,
+          top: 900,
+          transform: `translateX(-50%) scale(${0.82 + checkP * 0.18})`,
+          padding: "16px 28px",
+          borderRadius: 999,
+          background: `${theme.success}18`,
+          border: `2px solid ${theme.success}99`,
+          color: theme.success,
+          fontFamily: theme.font,
+          fontWeight: 800,
+          fontSize: 28,
+          opacity: checkP,
+          whiteSpace: "nowrap",
+          boxShadow: `0 0 40px ${theme.success}22`,
+        }}
+      >
+        ПРОСИ ИСТОЧНИКИ · ПЕРЕПРОВЕРЯЙ
+      </div>
+      <div style={{ position: "absolute", left: W / 2, top: 990, transform: "translateX(-50%)", ...mono, fontSize: 20, color: theme.subtext, opacity: enter }}>
+        уверенность ≠ надёжность
+      </div>
+      <PulseRing x={W / 2} y={750} triggerFrame={impactLocal} tone="success" size={190} />
+    </>
+  );
+};
+
+type DigitalSignaturePhase = "sign" | "verify" | "tamper";
+
+/** Цифровая подпись буквально: приватный ключ создаёт подпись для конкретных
+ *  данных перевода, публичный ключ/узлы проверяют её, а изменение суммы или
+ *  получателя роняет проверку. */
+const DigitalSignatureVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: DigitalSignaturePhase;
+  amount?: string;
+  recipient?: string;
+  signature?: string;
+  privKey?: string;
+  pubKey?: string;
+}> = ({
+  local,
+  fps,
+  impactLocal,
+  phase = "sign",
+  amount = "0,5 BTC",
+  recipient = "1A2b…X9",
+  signature = "σ = 9c41…f2",
+  privKey = "k = 0x5f3a…",
+  pubKey = "K = 04af…7e",
+}) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const reveal = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 1 };
+  const phaseTitle: Record<DigitalSignaturePhase, string> = {
+    sign: "ПОДПИСЬ · ПРИВАТНЫЙ КЛЮЧ",
+    verify: "ПРОВЕРКА · ПУБЛИЧНЫЙ КЛЮЧ",
+    tamper: "ПОДМЕНА · ПРОВЕРКА РУХНУЛА",
+  };
+  const header = (
+    <div
+      style={{
+        position: "absolute",
+        left: W / 2,
+        top: 250,
+        transform: "translateX(-50%)",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        color: theme.subtext,
+        fontSize: 25,
+        whiteSpace: "nowrap",
+        opacity: enter,
+        ...mono,
+      }}
+    >
+      <IconGlyph
+        name={phase === "sign" ? "key-round" : phase === "verify" ? "shield-check" : "shield-x"}
+        size={30}
+        color={phase === "tamper" ? theme.danger : theme.accent}
+        strokeWidth={1.8}
+      />
+      <span>{phaseTitle[phase]}</span>
+    </div>
+  );
+  const card = (color: string): React.CSSProperties => ({
+    borderRadius: 24,
+    background: `${theme.panel}E8`,
+    border: `3px solid ${color}66`,
+    boxShadow: `0 0 42px ${color}20`,
+  });
+
+  if (phase === "sign") {
+    const signP = smooth(clamp01((local - impactLocal) / 16));
+    return (
+      <>
+        {header}
+        {/* приватный ключ */}
+        <div
+          style={{
+            position: "absolute",
+            left: 60,
+            top: 480,
+            width: 300,
+            height: 440,
+            ...card(theme.danger),
+            opacity: enter,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ ...mono, marginTop: 36, fontSize: 22, color: theme.danger }}>ПРИВАТНЫЙ КЛЮЧ</div>
+          <IconGlyph name="key-round" size={72} color={theme.danger} strokeWidth={1.8} />
+          <div style={{ margin: "30px 0 0", fontFamily: theme.mono, fontSize: 28, fontWeight: 800, color: theme.text }}>{privKey}</div>
+          <div
+            style={{
+              marginTop: 26,
+              padding: "10px 20px",
+              borderRadius: 999,
+              background: `${theme.danger}1A`,
+              border: `2px solid ${theme.danger}99`,
+              color: theme.danger,
+              fontFamily: theme.mono,
+              fontSize: 22,
+              fontWeight: 800,
+            }}
+          >
+            СЕКРЕТ
+          </div>
+          <div style={{ ...mono, marginTop: 22, fontSize: 18, color: theme.subtext }}>у владельца</div>
+        </div>
+        {/* данные перевода */}
+        <div
+          style={{
+            position: "absolute",
+            left: 390,
+            top: 480,
+            width: 300,
+            height: 440,
+            ...card(theme.accent2),
+            opacity: enter,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ ...mono, marginTop: 36, fontSize: 22, color: theme.accent2 }}>ДАННЫЕ ПЕРЕВОДА</div>
+          <IconGlyph name="arrow-right-left" size={62} color={theme.accent2} strokeWidth={1.8} />
+          <div style={{ margin: "28px 0 0", fontFamily: theme.mono, fontSize: 32, fontWeight: 800, color: theme.text }}>{amount}</div>
+          <div style={{ margin: "16px 0 0", fontFamily: theme.mono, fontSize: 24, fontWeight: 800, color: theme.accent2 }}>→ {recipient}</div>
+          <div style={{ ...mono, marginTop: 22, fontSize: 18, color: theme.subtext }}>сумма + получатель</div>
+        </div>
+        {/* стрелка + подпись */}
+        <div style={{ position: "absolute", left: 354, top: 670, color: theme.accent, fontSize: 52, fontWeight: 800, opacity: enter }}>→</div>
+        <div style={{ position: "absolute", left: 694, top: 670, color: theme.accent, fontSize: 52, fontWeight: 800, opacity: enter }}>→</div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2 - 175,
+            top: 1010,
+            width: 350,
+            height: 200,
+            ...card(theme.accent),
+            opacity: enter * (0.3 + signP * 0.7),
+            transform: `translateX(-50%) scale(${0.8 + signP * 0.2})`,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 14,
+          }}
+        >
+          <IconGlyph name="file-signature" size={56} color={theme.accent} strokeWidth={1.8} />
+          <div style={{ ...mono, fontSize: 22, color: theme.accent }}>ПОДПИСЬ</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 30, fontWeight: 800, color: theme.text }}>{signature}</div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 1300,
+            transform: "translateX(-50%)",
+            ...mono,
+            fontSize: 25,
+            color: theme.subtext,
+            opacity: enter * (0.3 + signP * 0.7),
+            whiteSpace: "nowrap",
+          }}
+        >
+          k + данные → σ  (односторонне)
+        </div>
+        <PulseRing x={W / 2} y={1110} triggerFrame={impactLocal} tone="accent" size={210} />
+      </>
+    );
+  }
+
+  if (phase === "verify") {
+    const okP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+    return (
+      <>
+        {header}
+        {/* публичный ключ */}
+        <div
+          style={{
+            position: "absolute",
+            left: 60,
+            top: 480,
+            width: 300,
+            height: 360,
+            ...card(theme.success),
+            opacity: enter,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ ...mono, marginTop: 34, fontSize: 22, color: theme.success }}>ПУБЛИЧНЫЙ КЛЮЧ</div>
+          <IconGlyph name="key-round" size={62} color={theme.success} strokeWidth={1.8} />
+          <div style={{ margin: "26px 0 0", fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>{pubKey}</div>
+          <div style={{ ...mono, marginTop: 20, fontSize: 18, color: theme.subtext }}>открыт всем</div>
+        </div>
+        {/* подпись + данные */}
+        <div
+          style={{
+            position: "absolute",
+            left: 390,
+            top: 480,
+            width: 300,
+            height: 360,
+            ...card(theme.accent),
+            opacity: enter,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ ...mono, marginTop: 34, fontSize: 22, color: theme.accent }}>ПОДПИСЬ + ДАННЫЕ</div>
+          <IconGlyph name="file-signature" size={56} color={theme.accent} strokeWidth={1.8} />
+          <div style={{ margin: "22px 0 0", fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>{signature}</div>
+          <div style={{ ...mono, marginTop: 14, fontSize: 20, color: theme.subtext }}>{amount} → {recipient}</div>
+        </div>
+        {/* узлы проверки */}
+        <div style={{ position: "absolute", left: 720, top: 480, width: 300, height: 360, ...card(theme.accent2), opacity: enter, display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ ...mono, marginTop: 34, fontSize: 22, color: theme.accent2 }}>УЗЛЫ ПРОВЕРКИ</div>
+          <IconGlyph name="users" size={62} color={theme.accent2} strokeWidth={1.8} />
+          <div style={{ ...mono, marginTop: 20, fontSize: 18, color: theme.subtext }}>сверяют σ с данными</div>
+        </div>
+        <div style={{ position: "absolute", left: 354, top: 640, color: theme.accent, fontSize: 48, fontWeight: 800, opacity: enter }}>→</div>
+        <div style={{ position: "absolute", left: 684, top: 640, color: theme.success, fontSize: 48, fontWeight: 800, opacity: enter }}>→</div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 1010,
+            transform: `translateX(-50%) scale(${0.8 + okP * 0.2})`,
+            padding: "20px 44px",
+            borderRadius: 999,
+            background: `${theme.success}18`,
+            border: `3px solid ${theme.success}`,
+            color: theme.success,
+            fontFamily: theme.font,
+            fontSize: 40,
+            fontWeight: 800,
+            whiteSpace: "nowrap",
+            opacity: enter * okP,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            boxShadow: `0 0 44px ${theme.success}33`,
+          }}
+        >
+          <IconGlyph name="shield-check" size={42} color={theme.success} strokeWidth={1.8} />
+          ПОДЛИННО · ПРОВЕРКА OK
+        </div>
+        <PulseRing x={W / 2} y={1110} triggerFrame={impactLocal} tone="success" size={210} />
+      </>
+    );
+  }
+
+  // tamper
+  const failP = smooth(clamp01((local - impactLocal) / 16));
+  const tamperedAmount = "5,0 BTC";
+  const tamperedRecipient = "9Z8y…K2";
+  return (
+    <>
+      {header}
+      {/* валидный перевод */}
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 470,
+          width: 460,
+          height: 250,
+          ...card(theme.accent),
+          opacity: enter,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 12,
+        }}
+      >
+        <div style={{ ...mono, fontSize: 20, color: theme.accent }}>БЫЛО ПОДПИСАНО</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 34, fontWeight: 800, color: theme.text }}>{amount} → {recipient}</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.accent }}>{signature}</div>
+      </div>
+      {/* подмена */}
+      <div
+        style={{
+          position: "absolute",
+          left: 560,
+          top: 470,
+          width: 460,
+          height: 250,
+          ...card(theme.danger),
+          opacity: enter,
+          transform: `scale(${0.82 + failP * 0.18})`,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 12,
+        }}
+      >
+        <div style={{ ...mono, fontSize: 20, color: theme.danger }}>ПОДМЕНА В ДАННЫХ</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 34, fontWeight: 800, color: theme.danger, textDecoration: "line-through", opacity: 0.7 }}>{amount} → {recipient}</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 34, fontWeight: 800, color: theme.danger, textShadow: `0 0 22px ${theme.danger}66` }}>
+          {tamperedAmount} → {tamperedRecipient}
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2,
+          top: 820,
+          transform: `translateX(-50%) scale(${0.8 + failP * 0.2})`,
+          padding: "20px 44px",
+          borderRadius: 999,
+          background: `${theme.danger}1A`,
+          border: `3px solid ${theme.danger}`,
+          color: theme.danger,
+          fontFamily: theme.font,
+          fontSize: 40,
+          fontWeight: 800,
+          whiteSpace: "nowrap",
+          opacity: enter * failP,
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          boxShadow: `0 0 44px ${theme.danger}33`,
+        }}
+      >
+        <IconGlyph name="shield-x" size={42} color={theme.danger} strokeWidth={1.8} />
+        ПРОВЕРКА РУХНУЛА
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2,
+          top: 1080,
+          transform: "translateX(-50%)",
+          ...mono,
+          fontSize: 25,
+          color: theme.subtext,
+          opacity: enter * failP,
+          whiteSpace: "nowrap",
+        }}
+      >
+        σ не совпадает → транзакция отвергнута
+      </div>
+      <PulseRing x={W / 2} y={900} triggerFrame={impactLocal} tone="danger" size={210} />
+    </>
+  );
+};
+
+export type WalletCopyPhase = "copy" | "double";
+
+const WalletCopyVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: WalletCopyPhase;
+}> = ({ local, fps, impactLocal, phase = "copy" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const reveal = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 1 };
+  const card = (color: string): React.CSSProperties => ({
+    borderRadius: 24,
+    background: `${theme.panel}E8`,
+    border: `3px solid ${color}66`,
+    boxShadow: `0 0 42px ${color}20`,
+  });
+  const title = phase === "copy" ? "КОПИЯ ФАЙЛА ≠ КОПИЯ ДЕНЕГ" : "ОДИН ВЫХОД · ДВЕ ПОПЫТКИ";
+  const iconName = phase === "copy" ? "copy" : "shield-x";
+  const header = (
+    <div style={{ position: "absolute", left: W / 2, top: 250, transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 12, color: theme.subtext, fontSize: 25, whiteSpace: "nowrap", opacity: enter, ...mono }}>
+      <IconGlyph name={iconName} size={30} color={phase === "double" ? theme.danger : theme.accent} strokeWidth={1.8} />
+      <span>{title}</span>
+    </div>
+  );
+  if (phase === "copy") {
+    const dupP = smooth(clamp01((local - impactLocal) / 18));
+    return (
+      <>
+        {header}
+        {/* два файла кошелька */}
+        <div style={{ position: "absolute", left: 76, top: 420, width: 440, height: 380, ...card(theme.accent2), opacity: enter, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14 }}>
+          <IconGlyph name="wallet-minimal" size={56} color={theme.accent2} strokeWidth={1.8} />
+          <div style={{ ...mono, fontSize: 22, color: theme.accent2 }}>wallet.dat</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>НОУТБУК</div>
+          <div style={{ ...mono, fontSize: 18, color: theme.subtext }}>оригинал</div>
+        </div>
+        <div style={{ position: "absolute", left: 564, top: 420, width: 440, height: 380, ...card(theme.accent2), opacity: enter * (0.45 + dupP * 0.55), transform: `scale(${0.92 + dupP * 0.08})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14 }}>
+          <IconGlyph name="hard-drive" size={56} color={theme.accent2} strokeWidth={1.8} />
+          <div style={{ ...mono, fontSize: 22, color: theme.accent2 }}>wallet.dat</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>ФЛЕШКА</div>
+          <div style={{ ...mono, fontSize: 18, color: theme.subtext }}>копия файла</div>
+        </div>
+        {/* стрелка копирования */}
+        <div style={{ position: "absolute", left: W / 2, top: 575, transform: "translate(-50%, -50%)", display: "flex", alignItems: "center", gap: 10, color: theme.accent, fontSize: 42, fontWeight: 800, opacity: enter }}>
+          <span>→</span>
+          <IconGlyph name="copy" size={28} color={theme.accent} strokeWidth={2} />
+        </div>
+        <div style={{ position: "absolute", left: W / 2, top: 620, transform: "translateX(-50%)", ...mono, fontSize: 20, color: theme.accent, opacity: enter * dupP }}>×2 файла</div>
+        {/* единая запись — противовес */}
+        <div style={{ position: "absolute", left: W / 2 - 340, top: 880, width: 680, height: 190, ...card(theme.success), opacity: enter * (0.45 + dupP * 0.55), display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
+          <IconGlyph name="database" size={48} color={theme.success} strokeWidth={1.8} />
+          <div>
+            <div style={{ ...mono, fontSize: 20, color: theme.success }}>ЕДИНАЯ ЗАПИСЬ В ТЕТРАДИ СЕТИ</div>
+            <div style={{ fontFamily: theme.mono, fontSize: 28, fontWeight: 800, color: theme.text }}>UTXO  #a3f1 · 0.8 ₿</div>
+            <div style={{ ...mono, fontSize: 18, color: theme.subtext }}>одна строка — не файл</div>
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: W / 2, top: 1140, transform: "translateX(-50%)", padding: "16px 30px", borderRadius: 999, background: `${theme.accent}14`, border: `2px solid ${theme.accent}66`, color: theme.accent, ...mono, fontSize: 24, opacity: enter * dupP, whiteSpace: "nowrap" }}>
+          ×2 КОПИИ → ×1 БАЛАНС
+        </div>
+        <PulseRing x={W / 2} y={975} triggerFrame={impactLocal} tone="accent" size={190} />
+      </>
+    );
+  }
+  // double — двойная трата
+  const rejectP = smooth(clamp01((local - impactLocal) / 16));
+  return (
+    <>
+      {header}
+      <div style={{ position: "absolute", left: W / 2 - 340, top: 400, width: 680, height: 170, ...card(theme.warning), opacity: enter, display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
+        <IconGlyph name="coins" size={44} color={theme.warning} strokeWidth={1.8} />
+        <div>
+          <div style={{ ...mono, fontSize: 20, color: theme.warning }}>ОДИН ВЫХОД</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 28, fontWeight: 800, color: theme.text }}>UTXO  #a3f1 · 0.8 ₿</div>
+          <div style={{ ...mono, fontSize: 18, color: theme.subtext }}>тратится один раз</div>
+        </div>
+      </div>
+      {/* две транзакции */}
+      <div style={{ position: "absolute", left: 76, top: 660, width: 460, height: 320, ...card(theme.success), opacity: enter, transform: `scale(${0.96 + reveal * 0.04})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12 }}>
+        <IconGlyph name="arrow-right-left" size={44} color={theme.success} strokeWidth={1.8} />
+        <div style={{ ...mono, fontSize: 20, color: theme.success }}>ТРАНЗАКЦИЯ #1</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>→ Боб  0.8 ₿</div>
+        <div style={{ padding: "8px 18px", borderRadius: 999, background: `${theme.success}18`, border: `2px solid ${theme.success}`, color: theme.success, fontFamily: theme.font, fontSize: 22, fontWeight: 800 }}>ПРИНЯТА</div>
+      </div>
+      <div style={{ position: "absolute", left: 544, top: 660, width: 460, height: 320, ...card(theme.danger), opacity: enter * (0.5 + rejectP * 0.5), transform: `scale(${0.92 + rejectP * 0.08})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12 }}>
+        <IconGlyph name="ban" size={44} color={theme.danger} strokeWidth={1.8} />
+        <div style={{ ...mono, fontSize: 20, color: theme.danger }}>ТРАНЗАКЦИЯ #2</div>
+        <div style={{ fontFamily: theme.mono, fontSize: 26, fontWeight: 800, color: theme.text }}>→ Алиса  0.8 ₿</div>
+        <div style={{ padding: "8px 18px", borderRadius: 999, background: `${theme.danger}18`, border: `2px solid ${theme.danger}`, color: theme.danger, fontFamily: theme.font, fontSize: 22, fontWeight: 800, opacity: 0.7 + rejectP * 0.3 }}>ОТВЕРГНУТА</div>
+      </div>
+      <div style={{ position: "absolute", left: 536, top: 820, color: theme.subtext, fontSize: 36, opacity: enter }}>×</div>
+      <div style={{ position: "absolute", left: W / 2, top: 1060, transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 12, color: theme.subtext, ...mono, fontSize: 22, opacity: enter * (0.4 + rejectP * 0.6), whiteSpace: "nowrap" }}>
+        <IconGlyph name="users" size={28} color={theme.accent2} strokeWidth={1.8} />
+        <span>ТЫСЯЧИ УЗЛОВ · ВТОРОЙ РАСХОД НЕ ПРОЙДЁТ</span>
+      </div>
+      <PulseRing x={W / 2} y={740} triggerFrame={impactLocal} tone="danger" size={180} />
+    </>
+  );
+};
+
 /** Браузер + рука-курсор, кликающая по ссылке. */
 const BrowserClick: React.FC<{ local: number; dur: number; impactLocal: number; fps: number; url?: string }> = ({
   local,
@@ -1293,12 +2930,14 @@ const TitleSlam: React.FC<{ local: number; fps: number; impactLocal: number; tex
   sub,
 }) => {
   const s = spring({ frame: local, fps, config: { damping: 12, mass: 1.1 } });
-  const scale = interpolate(s, [0, 1], [2.6, 1]);
+  // Keep the fitted title inside the 1080px frame even at the slam's largest scale.
+  const scale = interpolate(s, [0, 1], [1.2, 1]);
   const landed = local >= impactLocal;
   const breathe = 1 + 0.025 * Math.sin(local / 12);
+  const titleFrameWidth = 860;
   const titleSize = Math.min(
     120,
-    fitText({ text: (text || "").split("\n")[0], withinWidth: 940, fontFamily: theme.font, fontWeight: 800 }).fontSize
+    fitText({ text: (text || "").split("\n")[0], withinWidth: titleFrameWidth, fontFamily: theme.font, fontWeight: 800 }).fontSize
   );
   return (
     <>
@@ -1466,6 +3105,408 @@ const PasswordLeak: React.FC<{ local: number; fps: number; impactLocal: number; 
           <IconGlyph name="eye" size={92} color={theme.danger} strokeWidth={1.6} />
         </div>
       ) : null}
+    </>
+  );
+};
+
+type PasswordHashPhase = "store" | "verify" | "salt";
+
+/** Односторонний хэш пароля: храним только отпечаток, при входе пересчитываем и сравниваем, соль ломает радугу. */
+const PasswordHashVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: PasswordHashPhase;
+}> = ({ local, fps, impactLocal, phase = "store" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 2 };
+  const phaseTitle: Record<PasswordHashPhase, string> = {
+    store: "ХРАНЕНИЕ · ПАРОЛЯ НЕТ",
+    verify: "ВХОД · ПЕРЕСЧЁТ И СРАВНЕНИЕ",
+    salt: "СОЛЬ · ОДИНАКОВЫЕ → РАЗНЫЕ",
+  };
+  const header = (
+    <div
+      style={{
+        position: "absolute",
+        left: W / 2,
+        top: 245,
+        transform: "translateX(-50%)",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        color: theme.subtext,
+        fontSize: 25,
+        whiteSpace: "nowrap",
+        opacity: enter,
+        ...mono,
+      }}
+    >
+      <IconGlyph name={phase === "verify" ? "log-in" : "lock-keyhole"} size={30} color={theme.accent} strokeWidth={1.8} />
+      <span>{phaseTitle[phase]}</span>
+    </div>
+  );
+  const card = (color: string): React.CSSProperties => ({
+    borderRadius: 24,
+    background: `${theme.panel}E8`,
+    border: `3px solid ${color}66`,
+    boxShadow: `0 0 42px ${color}20`,
+  });
+
+  if (phase === "store") {
+    const password = "hunter2";
+    const typedP = smooth(clamp01(local / Math.max(impactLocal, 1)));
+    const strikeP = smooth(clamp01((local - impactLocal) / 18));
+    const hashP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+    return (
+      <>
+        {header}
+        {/* пароль пользователя */}
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 480,
+              width: 320,
+              height: 420,
+              ...card(theme.danger),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ ...mono, marginTop: 36, fontSize: 22, color: theme.danger }}>ТВОЙ ПАРОЛЬ</div>
+          <div
+            style={{
+              margin: "46px 0",
+              fontFamily: theme.mono,
+              fontSize: 52,
+              fontWeight: 800,
+              color: theme.danger,
+              textShadow: `0 0 26px ${theme.danger}66`,
+              position: "relative",
+              opacity: 1 - strikeP * 0.85,
+              transform: `scale(${1 - strikeP * 0.12})`,
+            }}
+          >
+            {password}
+            <div
+              style={{
+                position: "absolute",
+                left: -10,
+                right: -10,
+                top: "50%",
+                height: 6,
+                background: theme.danger,
+                borderRadius: 3,
+                transform: `scaleX(${strikeP})`,
+                transformOrigin: "left",
+                boxShadow: `0 0 16px ${theme.danger}`,
+              }}
+            />
+          </div>
+          <div style={{ ...mono, fontSize: 19, color: theme.subtext }}>открытым текстом</div>
+        </div>
+        {/* односторонний хэш */}
+          <div
+            style={{
+              position: "absolute",
+              left: 380,
+              top: 520,
+              width: 320,
+              height: 320,
+              ...card(theme.accent),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 14,
+            }}
+          >
+          <IconGlyph name="hash" size={64} color={theme.accent} strokeWidth={1.8} />
+          <div style={{ ...mono, fontSize: 23, color: theme.accent, textAlign: "center" }}>ОДНОСТОРОННИЙ ХЭШ</div>
+          <div style={{ ...mono, fontSize: 30, color: theme.text }}>пароль → фарш</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, color: theme.warning, ...mono, fontSize: 22 }}>
+            <IconGlyph name="ban" size={28} color={theme.warning} strokeWidth={1.8} />
+            НАЗАД НЕЛЬЗЯ
+          </div>
+        </div>
+        {/* в базе */}
+          <div
+            style={{
+              position: "absolute",
+              right: 40,
+              top: 480,
+              width: 320,
+              height: 420,
+              ...card(theme.success),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ ...mono, marginTop: 30, fontSize: 22, color: theme.success }}>В БАЗЕ</div>
+          <div
+            style={{
+              margin: "30px 0 0",
+              width: 256,
+              height: 96,
+              borderRadius: 18,
+              border: `3px solid ${theme.accent}`,
+              background: `${theme.accent}1A`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              color: theme.accent,
+              fontFamily: theme.mono,
+              fontSize: 30,
+              fontWeight: 800,
+              opacity: enter * hashP,
+              transform: `translateY(${(1 - hashP) * 30}px)`,
+              boxShadow: `0 0 ${20 + hashP * 26}px ${theme.accent}44`,
+            }}
+          >
+            <IconGlyph name="hash" size={26} color={theme.accent} strokeWidth={1.8} />
+            9f2a…
+          </div>
+          <div
+            style={{
+              margin: "20px 0 0",
+              width: 256,
+              height: 80,
+              borderRadius: 18,
+              border: `3px solid ${theme.accent2}`,
+              background: `${theme.accent2}1A`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              color: theme.accent2,
+              fontFamily: theme.mono,
+              fontSize: 26,
+              fontWeight: 800,
+            }}
+          >
+            <IconGlyph name="sparkles" size={24} color={theme.accent2} strokeWidth={1.8} />
+            соль
+          </div>
+          <div style={{ marginTop: 22, ...mono, fontSize: 19, color: theme.subtext, display: "flex", alignItems: "center", gap: 8 }}>
+            <IconGlyph name="x-circle" size={22} color={theme.danger} strokeWidth={1.8} />
+            пароля нет
+          </div>
+        </div>
+        {/* стрелки */}
+        <div style={{ position: "absolute", left: 344, top: 650, color: theme.accent, fontSize: 56, fontWeight: 800, opacity: enter }}>→</div>
+        <div style={{ position: "absolute", left: 684, top: 650, color: theme.success, fontSize: 56, fontWeight: 800, opacity: enter }}>→</div>
+        <PulseRing x={W / 2} y={690} triggerFrame={impactLocal} tone="accent" size={200} />
+      </>
+    );
+  }
+
+  if (phase === "verify") {
+    const password = "hunter2";
+    const calcP = spring({ frame: Math.max(0, local - impactLocal - 2), fps, config: { damping: 12, mass: 0.7 } });
+    const matchP = smooth(clamp01((local - impactLocal - 14) / 18));
+    return (
+      <>
+        {header}
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 480,
+              width: 320,
+              height: 300,
+              ...card(theme.accent2),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 16,
+            }}
+          >
+          <div style={{ ...mono, fontSize: 22, color: theme.accent2 }}>ВВОД</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 50, fontWeight: 800, color: theme.text }}>{password}</div>
+          <IconGlyph name="arrow-down" size={36} color={theme.accent2} strokeWidth={2} />
+        </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 380,
+              top: 510,
+              width: 320,
+              height: 290,
+              ...card(theme.accent),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 14,
+            }}
+          >
+          <IconGlyph name="hash" size={58} color={theme.accent} strokeWidth={1.8} />
+          <div style={{ ...mono, fontSize: 22, color: theme.accent }}>ПЕРЕСЧЁТ</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 46, fontWeight: 800, color: theme.accent, opacity: calcP, transform: `scale(${0.8 + calcP * 0.2})` }}>9f2a…</div>
+        </div>
+          <div
+            style={{
+              position: "absolute",
+              right: 40,
+              top: 480,
+              width: 320,
+              height: 300,
+              ...card(theme.success),
+              opacity: enter,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 16,
+            }}
+          >
+          <div style={{ ...mono, fontSize: 22, color: theme.success }}>СОХРАНЁН</div>
+          <div style={{ fontFamily: theme.mono, fontSize: 46, fontWeight: 800, color: theme.accent }}>9f2a…</div>
+          <IconGlyph name="database" size={40} color={theme.success} strokeWidth={1.8} />
+        </div>
+        <div style={{ position: "absolute", left: 344, top: 600, color: theme.accent, fontSize: 50, fontWeight: 800, opacity: enter }}>→</div>
+        <div style={{ position: "absolute", left: 684, top: 600, color: theme.success, fontSize: 50, fontWeight: 800, opacity: enter }}>→</div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 940,
+            transform: `translateX(-50%) scale(${0.8 + matchP * 0.2})`,
+            padding: "20px 44px",
+            borderRadius: 999,
+            background: `${theme.success}18`,
+            border: `3px solid ${theme.success}`,
+            color: theme.success,
+            fontFamily: theme.font,
+            fontSize: 40,
+            fontWeight: 800,
+            whiteSpace: "nowrap",
+            opacity: enter * matchP,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            boxShadow: `0 0 44px ${theme.success}33`,
+          }}
+        >
+          <IconGlyph name="check-circle-2" size={42} color={theme.success} strokeWidth={1.8} />
+          СОВПАЛ · ДОСТУП
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: W / 2,
+            top: 1110,
+            transform: "translateX(-50%)",
+            ...mono,
+            fontSize: 25,
+            color: theme.subtext,
+            opacity: enter * matchP,
+            whiteSpace: "nowrap",
+          }}
+        >
+          не расшифровка, а сравнение
+        </div>
+        <PulseRing x={W / 2} y={1030} triggerFrame={impactLocal + 14} tone="success" size={190} />
+      </>
+    );
+  }
+
+  // salt
+  const rows = [
+    { pass: "hunter2", salt: "§a1", hash: "9f2a…", color: theme.accent },
+    { pass: "hunter2", salt: "§z9", hash: "c71e…", color: theme.accent2 },
+  ];
+  const applyP = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+  return (
+    <>
+      {header}
+      <div style={{ position: "absolute", left: W / 2, top: 345, transform: "translateX(-50%)", color: theme.text, ...mono, fontSize: 26, opacity: enter, whiteSpace: "nowrap" }}>
+        одинаковый пароль — разные строки
+      </div>
+      {rows.map((row, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: i === 0 ? 150 : W / 2 + 40,
+            top: 470,
+            width: 360,
+            height: 470,
+            ...card(row.color),
+            opacity: enter,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ ...mono, marginTop: 30, fontSize: 21, color: row.color }}>ПОЛЬЗОВАТЕЛЬ {i + 1}</div>
+          <div style={{ margin: "26px 0", fontFamily: theme.mono, fontSize: 46, fontWeight: 800, color: theme.text }}>{row.pass}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, color: row.color, ...mono, fontSize: 22 }}>
+            <IconGlyph name="sparkles" size={22} color={row.color} strokeWidth={1.8} />
+            соль {row.salt}
+          </div>
+          <div
+            style={{
+              margin: "24px 0 0",
+              width: 250,
+              height: 84,
+              borderRadius: 18,
+              border: `3px solid ${row.color}`,
+              background: `${row.color}1A`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              color: row.color,
+              fontFamily: theme.mono,
+              fontSize: 34,
+              fontWeight: 800,
+              opacity: enter * applyP,
+              transform: `translateY(${(1 - applyP) * 26}px)`,
+              boxShadow: `0 0 ${18 + applyP * 24}px ${row.color}44`,
+            }}
+          >
+            <IconGlyph name="hash" size={24} color={row.color} strokeWidth={1.8} />
+            {row.hash}
+          </div>
+        </div>
+      ))}
+      <div style={{ position: "absolute", left: W / 2, top: 690, transform: "translateX(-50%)", color: theme.warning, fontSize: 60, fontWeight: 800, opacity: enter }}>≠</div>
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2,
+          top: 1060,
+          transform: "translateX(-50%)",
+          padding: "16px 34px",
+          borderRadius: 999,
+          background: `${theme.warning}16`,
+          border: `3px solid ${theme.warning}99`,
+          color: theme.warning,
+          fontFamily: theme.mono,
+          fontSize: 28,
+          fontWeight: 800,
+          whiteSpace: "nowrap",
+          opacity: enter * applyP,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <IconGlyph name="ban" size={30} color={theme.warning} strokeWidth={1.8} />
+        РАДУЖНАЯ ТАБЛИЦА БИТА
+      </div>
+      <PulseRing x={W / 2} y={705} triggerFrame={impactLocal} tone="accent2" size={170} />
     </>
   );
 };
@@ -4821,7 +6862,7 @@ const QrRepair: React.FC<{
           style={{
             position: "absolute",
             left: cx,
-            top: 300,
+            top: 360,
             transform: "translateX(-50%)",
             ...mono,
             fontSize: 25,
@@ -4951,6 +6992,509 @@ const QrRepair: React.FC<{
       >
         {label ?? "БОЛЬШЕ ЗАЩИТЫ — КРУПНЕЕ КВАДРАТ"}
       </div>
+    </>
+  );
+};
+
+/** Телефон сканирует повреждённый QR и открывает ссылку по уцелевшим модулям. */
+const QrPhoneScanVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  url?: string;
+  damaged?: number;
+}> = ({ local, fps, impactLocal, url = "example.com", damaged = 0.28 }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const done = local >= impactLocal;
+  const scanP = smooth(clamp01((local - 8) / Math.max(impactLocal - 8, 1)));
+  const linkP = done ? spring({ frame: local - impactLocal, fps, config: { damping: 11, mass: 0.7 } }) : 0;
+  const cx = W / 2;
+  const qrCenterX = 300;
+  const qrCenterY = 720;
+  const phoneX = 662;
+  const phoneY = 438;
+  const phoneW = 300;
+  const phoneH = 570;
+  const S = 21;
+  const m = 15;
+  const qrSize = S * m;
+  const qrCard = qrSize + 2 * m;
+  const qrDark = "#1A2130";
+  const qrCardColor = "#F7F9FE";
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 2 };
+
+  const isFinderZone = (r: number, c: number) =>
+    (r < 7 && c < 7) || (r < 7 && c >= S - 7) || (r >= S - 7 && c < 7);
+  const isDark = (r: number, c: number) => !isFinderZone(r, c) && random(`qr-phone-${r}-${c}`) > 0.45;
+  const cornerCut = (frac: number) => {
+    let k = 0;
+    const want = S * S * Math.min(1, Math.max(0, frac));
+    while ((k * (k + 1)) / 2 < want && k < 2 * S) k++;
+    return k;
+  };
+  const cutK = cornerCut(damaged);
+  const isCut = (r: number, c: number) => (S - 1 - r) + (S - 1 - c) < cutK;
+  const finder = (x: number, y: number) => (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: 7 * m,
+        height: 7 * m,
+        background: qrDark,
+        borderRadius: 3 * m,
+      }}
+    >
+      <div style={{ position: "absolute", left: m, top: m, width: 5 * m, height: 5 * m, background: qrCardColor }} />
+      <div style={{ position: "absolute", left: 2 * m, top: 2 * m, width: 3 * m, height: 3 * m, background: qrDark, borderRadius: m }} />
+    </div>
+  );
+
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: cx,
+          top: 360,
+          transform: "translateX(-50%)",
+          ...mono,
+          fontSize: 25,
+          color: theme.subtext,
+          opacity: enter,
+        }}
+      >
+        ТЕЛЕФОН СКАНИРУЕТ УЦЕЛЕВШЕЕ
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: qrCenterX - qrCard / 2,
+          top: qrCenterY - qrCard / 2,
+          width: qrCard,
+          height: qrCard,
+          padding: m,
+          boxSizing: "border-box",
+          background: qrCardColor,
+          borderRadius: 24,
+          boxShadow: "0 30px 90px rgba(0,0,0,0.55)",
+          opacity: enter,
+        }}
+      >
+        <div style={{ position: "relative", width: qrSize, height: qrSize }}>
+          {finder(0, 0)}
+          {finder((S - 7) * m, 0)}
+          {finder(0, (S - 7) * m)}
+          {Array.from({ length: S }).flatMap((_, r) =>
+            Array.from({ length: S }).map((__, c) => {
+              const erased = isCut(r, c);
+              const scanned = r <= Math.round(scanP * (S - 1));
+              return (
+                <div
+                  key={`${r}-${c}`}
+                  style={{
+                    position: "absolute",
+                    left: c * m,
+                    top: r * m,
+                    width: m,
+                    height: m,
+                    background: scanned && !erased ? `${theme.accent}24` : "transparent",
+                  }}
+                >
+                  {erased ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 2,
+                        border: `1.5px dashed ${theme.danger}`,
+                        borderRadius: 3,
+                        background: `${theme.danger}18`,
+                      }}
+                    />
+                  ) : !isFinderZone(r, c) && isDark(r, c) ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 2,
+                        background: qrDark,
+                        borderRadius: 3,
+                      }}
+                    />
+                  ) : null}
+                </div>
+              );
+            })
+          )}
+          <div
+            style={{
+              position: "absolute",
+              left: -8,
+              top: Math.min(qrSize - 5, Math.max(0, qrSize * scanP)),
+              width: qrSize + 16,
+              height: 5,
+              borderRadius: 999,
+              background: theme.accent,
+              boxShadow: `0 0 26px ${theme.accent}`,
+              opacity: scanP < 0.99 ? 0.9 : 0.35,
+            }}
+          />
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: qrCenterX - 150,
+          top: qrCenterY + qrCard / 2 + 30,
+          width: 300,
+          textAlign: "center",
+          fontFamily: theme.mono,
+          fontSize: 22,
+          color: theme.danger,
+          opacity: enter,
+        }}
+      >
+        СТЁРТОЕ · ПРОПУСК
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: qrCenterX + qrCard / 2 + 32,
+          top: qrCenterY - 3,
+          width: 265,
+          height: 7,
+          borderRadius: 999,
+          transformOrigin: "left center",
+          transform: `scaleX(${scanP})`,
+          background: `linear-gradient(90deg, ${theme.accent}, ${theme.success})`,
+          boxShadow: `0 0 22px ${theme.accent}88`,
+          opacity: enter,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: phoneX - 12,
+          top: phoneY + 235,
+          opacity: enter,
+        }}
+      >
+        <IconGlyph name="scan-line" size={42} color={theme.accent} strokeWidth={2} />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: phoneX,
+          top: phoneY,
+          width: phoneW,
+          height: phoneH,
+          borderRadius: 38,
+          background: "#0A101A",
+          border: `3px solid ${theme.panelBorder}`,
+          boxShadow: `0 28px 80px rgba(0,0,0,0.55), 0 0 35px ${theme.accent}18`,
+          opacity: enter,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 18,
+            top: 24,
+            width: phoneW - 36,
+            height: phoneH - 48,
+            borderRadius: 25,
+            background: `linear-gradient(150deg, ${theme.panel}, #0F1724)`,
+            overflow: "hidden",
+            padding: "28px 20px",
+            boxSizing: "border-box",
+          }}
+        >
+          <div style={{ ...mono, fontSize: 18, color: theme.subtext, textAlign: "center" }}>СКАНЕР</div>
+          <div
+            style={{
+              marginTop: 66,
+              height: 90,
+              borderRadius: 18,
+              border: `2px solid ${done ? theme.success : theme.accent}88`,
+              background: `${done ? theme.success : theme.accent}12`,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              color: done ? theme.success : theme.accent,
+              fontFamily: theme.mono,
+              fontSize: 19,
+              fontWeight: 800,
+            }}
+          >
+            <IconGlyph name={done ? "check-check" : "scan-line"} size={30} color={done ? theme.success : theme.accent} strokeWidth={2} />
+            {done ? "СВЯЗЬ НАЙДЕНА" : "ИЩУ ДАННЫЕ…"}
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 18,
+              right: 18,
+              top: 280,
+              transform: `translateY(${(1 - linkP) * 26}px) scale(${0.86 + 0.14 * linkP})`,
+              transformOrigin: "center top",
+              opacity: linkP,
+              padding: "18px 10px",
+              borderRadius: 16,
+              background: `${theme.success}18`,
+              border: `2px solid ${theme.success}88`,
+              textAlign: "center",
+            }}
+          >
+            <div style={{ fontFamily: theme.mono, fontSize: 16, color: theme.subtext }}>ССЫЛКА</div>
+            <div style={{ marginTop: 8, fontFamily: theme.font, fontSize: 27, fontWeight: 800, color: theme.text, whiteSpace: "nowrap" }}>{url}</div>
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: cx,
+          top: 1220,
+          transform: "translateX(-50%)",
+          ...mono,
+          fontSize: 24,
+          color: done ? theme.success : theme.subtext,
+          opacity: enter,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {done ? "УЦЕЛЕВШЕЕ → ССЫЛКА ОТКРЫТА" : "ЛУЧ ПРОХОДИТ ПО УЦЕЛЕВШИМ МОДУЛЯМ"}
+      </div>
+      {done ? <PulseRing x={phoneX + phoneW / 2} y={phoneY + 235} triggerFrame={impactLocal} tone="success" size={300} /> : null}
+    </>
+  );
+};
+
+type RedundancyNotePhase = "setup" | "repair";
+
+/** Бумажная аналогия: запасные строки помогают восстановить смазанную строку. */
+const RedundancyNoteVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: RedundancyNotePhase;
+}> = ({ local, fps, impactLocal, phase = "setup" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const done = local >= impactLocal;
+  const repairP = phase === "repair" ? smooth(clamp01((local - 8) / Math.max(impactLocal - 8, 1))) : 0;
+  const badgeP = phase === "repair" && done ? spring({ frame: local - impactLocal, fps, config: { damping: 11, mass: 0.7 } }) : 0;
+  const cx = W / 2;
+  const noteX = 96;
+  const noteY = 430;
+  const noteW = 512;
+  const noteH = 590;
+  const spareX = 660;
+  const spareY = 472;
+  const spareW = 324;
+  const rowYs = [586, 692, 798, 904];
+  const items = ["МОЛОКО", "ХЛЕБ", "ЯБЛОКИ", "СЫР"];
+  const mono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 2 };
+
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: cx,
+          top: 360,
+          transform: "translateX(-50%)",
+          ...mono,
+          fontSize: 25,
+          color: theme.subtext,
+          opacity: enter,
+        }}
+      >
+        БЫТОВАЯ АНАЛОГИЯ · ЗАПИСКА
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: noteX,
+          top: noteY,
+          width: noteW,
+          height: noteH,
+          borderRadius: 26,
+          background: "#F4F0E7",
+          boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
+          opacity: enter,
+          transform: `rotate(-1.2deg) translateY(${(1 - enter) * 35}px)`,
+          color: "#263142",
+          padding: "36px 38px",
+          boxSizing: "border-box",
+        }}
+      >
+        <div style={{ fontFamily: theme.font, fontSize: 30, fontWeight: 800 }}>СПИСОК ПОКУПОК</div>
+        <div style={{ marginTop: 26, height: 3, background: "#26314233" }} />
+        {items.map((item, i) => {
+          const smudged = phase === "repair" && i === 1;
+          const blur = smudged ? 8 * (1 - repairP) : 0;
+          const rowOpacity = smudged ? 0.38 + 0.62 * repairP : 1;
+          return (
+            <div
+              key={item}
+              style={{
+                position: "absolute",
+                left: 38,
+                top: rowYs[i] - noteY,
+                width: noteW - 76,
+                height: 54,
+                display: "flex",
+                alignItems: "center",
+                borderBottom: "2px solid #2631422A",
+                opacity: rowOpacity,
+              }}
+            >
+              <div
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 6,
+                  border: `3px solid ${smudged && !done ? theme.danger : theme.accent2}`,
+                  background: smudged && done ? `${theme.success}55` : "transparent",
+                }}
+              />
+              <div
+                style={{
+                  marginLeft: 18,
+                  fontFamily: theme.font,
+                  fontSize: 31,
+                  fontWeight: 700,
+                  filter: `blur(${blur}px)`,
+                  color: smudged && !done ? theme.danger : "#263142",
+                }}
+              >
+                {item}
+              </div>
+              {smudged && !done ? (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 50,
+                    top: 22,
+                    width: 190,
+                    height: 8,
+                    borderRadius: 999,
+                    background: `${theme.danger}AA`,
+                    transform: "rotate(-7deg)",
+                    boxShadow: `0 0 16px ${theme.danger}88`,
+                  }}
+                />
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: spareX,
+          top: spareY,
+          width: spareW,
+          height: 450,
+          borderRadius: 24,
+          background: `${theme.accent2}12`,
+          border: `3px solid ${theme.accent2}88`,
+          boxShadow: `0 20px 60px ${theme.accent2}16`,
+          opacity: enter,
+          padding: "30px 26px",
+          boxSizing: "border-box",
+        }}
+      >
+        <div style={{ ...mono, fontSize: 21, color: theme.accent2 }}>ДОП. СТРОКИ</div>
+        <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 18 }}>
+          {["A · 2", "B · 7", "C · 4"].map((line, i) => {
+            const lineP = smooth(clamp01((local - 8 - i * 8) / 15));
+            const active = phase === "repair" && (i === 1 || done);
+            return (
+              <div
+                key={line}
+                style={{
+                  height: 64,
+                  borderRadius: 16,
+                  border: `2px solid ${active ? theme.success : theme.accent2}66`,
+                  background: active ? `${theme.success}18` : `${theme.panel}AA`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: theme.mono,
+                  fontSize: 26,
+                  color: active ? theme.success : theme.accent2,
+                  opacity: lineP,
+                  transform: `translateX(${(1 - lineP) * 24}px)`,
+                }}
+              >
+                {line}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {phase === "repair" ? (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 552,
+              top: rowYs[1] + 16,
+              width: 98,
+              height: 7,
+              borderRadius: 999,
+              background: `linear-gradient(90deg, ${theme.success}, ${theme.accent2})`,
+              transformOrigin: "right center",
+              transform: `scaleX(${repairP})`,
+              opacity: enter,
+            }}
+          />
+          <div style={{ position: "absolute", left: 566, top: rowYs[1] - 7, opacity: repairP * enter }}>
+            <IconGlyph name="arrow-left" size={40} color={theme.success} strokeWidth={2.2} />
+          </div>
+        </>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left: cx,
+          top: 1230,
+          transform: "translateX(-50%)",
+          ...mono,
+          fontSize: 24,
+          color: phase === "repair" && done ? theme.success : theme.subtext,
+          opacity: enter,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {phase === "repair" && done ? "ВОССТАНОВЛЕНО ПО ГРУППЕ · НЕ УГАДЫВАЕМ" : "ДОПОЛНИТЕЛЬНЫЕ СТРОКИ ХРАНЯТ ПРОВЕРКУ"}
+      </div>
+      {phase === "repair" && done ? <PulseRing x={noteX + 210} y={rowYs[1]} triggerFrame={impactLocal} tone="success" size={240} /> : null}
+      {phase === "repair" && done ? (
+        <div
+          style={{
+            position: "absolute",
+            left: cx,
+            top: 1110,
+            transform: `translateX(-50%) scale(${badgeP})`,
+            padding: "14px 28px",
+            borderRadius: 999,
+            border: `2px solid ${theme.success}`,
+            background: `${theme.success}18`,
+            color: theme.success,
+            fontFamily: theme.font,
+            fontSize: 27,
+            fontWeight: 800,
+            opacity: badgeP,
+            whiteSpace: "nowrap",
+          }}
+        >
+          ПРОПУСК ВОССТАНОВЛЕН
+        </div>
+      ) : null}
     </>
   );
 };
@@ -8651,6 +11195,713 @@ export const QuicMigrationVisual: React.FC<{
   );
 };
 
+/* ──────────────────────── почтовые визуалы ──────────────────────── */
+
+export type MailQueuePhase = "offline" | "queued" | "retry" | "backoff" | "wait";
+export type MailServerHandoffPhase = "accept" | "relay" | "mailbox";
+
+const mailMono: React.CSSProperties = { fontFamily: theme.mono, fontWeight: 800, letterSpacing: 1 };
+
+const MailHeader: React.FC<{ icon: string; text: string; color: string; opacity: number }> = ({
+  icon,
+  text,
+  color,
+  opacity,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      left: W / 2,
+      top: 225,
+      transform: "translateX(-50%)",
+      display: "flex",
+      alignItems: "center",
+      gap: 12,
+      color: theme.subtext,
+      fontSize: 24,
+      whiteSpace: "nowrap",
+      opacity,
+      ...mailMono,
+    }}
+  >
+    <IconGlyph name={icon} size={31} color={color} strokeWidth={1.8} />
+    <span>{text}</span>
+  </div>
+);
+
+const MailBadge: React.FC<{ text: string; tone?: string; opacity: number }> = ({
+  text,
+  tone = theme.accent,
+  opacity,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      left: W / 2,
+      top: 1190,
+      transform: "translateX(-50%)",
+      padding: "14px 30px",
+      borderRadius: 999,
+      background: `${tone}18`,
+      border: `2px solid ${tone}99`,
+      color: tone,
+      ...mailMono,
+      fontSize: 24,
+      whiteSpace: "nowrap",
+      opacity,
+      boxShadow: `0 0 30px ${tone}25`,
+    }}
+  >
+    {text}
+  </div>
+);
+
+const MailEnvelope: React.FC<{
+  x: number;
+  y: number;
+  opacity?: number;
+  scale?: number;
+  color?: string;
+  label?: string;
+  rotate?: number;
+}> = ({ x, y, opacity = 1, scale = 1, color = theme.accent, label = "ПИСЬМО", rotate = 0 }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x,
+      top: y,
+      width: 150,
+      height: 86,
+      transform: `translate(-50%, -50%) rotate(${rotate}deg) scale(${scale})`,
+      transformOrigin: "center",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+      borderRadius: 16,
+      background: `${color}20`,
+      border: `3px solid ${color}AA`,
+      color,
+      boxShadow: `0 0 28px ${color}44`,
+      opacity,
+      zIndex: 4,
+    }}
+  >
+    <IconGlyph name="mail" size={34} color={color} strokeWidth={1.8} />
+    <span style={{ ...mailMono, fontSize: 18 }}>{label}</span>
+  </div>
+);
+
+const MailServerCard: React.FC<{
+  x: number;
+  y: number;
+  label: string;
+  detail?: string;
+  icon?: string;
+  color?: string;
+  opacity?: number;
+  width?: number;
+  height?: number;
+  scale?: number;
+}> = ({
+  x,
+  y,
+  label,
+  detail,
+  icon = "server",
+  color = theme.accent,
+  opacity = 1,
+  width = 300,
+  height = 270,
+  scale = 1,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x - width / 2,
+      top: y,
+      width,
+      height,
+      transform: `scale(${scale})`,
+      transformOrigin: "center top",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 12,
+      borderRadius: 26,
+      background: `${theme.panel}E8`,
+      border: `3px solid ${color}88`,
+      boxShadow: `0 0 38px ${color}22`,
+      opacity,
+    }}
+  >
+    <IconGlyph name={icon} size={76} color={color} strokeWidth={1.7} />
+    <div style={{ ...mailMono, color: theme.text, fontSize: 22, textAlign: "center", lineHeight: 1.1 }}>{label}</div>
+    {detail ? <div style={{ ...mailMono, color, fontSize: 16, textAlign: "center" }}>{detail}</div> : null}
+  </div>
+);
+
+const OfflinePhone: React.FC<{ x: number; y: number; opacity?: number; scale?: number }> = ({
+  x,
+  y,
+  opacity = 1,
+  scale = 1,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x - 145,
+      top: y,
+      width: 290,
+      height: 300,
+      transform: `scale(${scale})`,
+      transformOrigin: "center top",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+      borderRadius: 26,
+      background: `${theme.panel}E8`,
+      border: `3px solid ${theme.warning}88`,
+      boxShadow: `0 0 38px ${theme.warning}22`,
+      opacity,
+    }}
+  >
+    <div style={{ position: "relative", height: 94 }}>
+      <IconGlyph name="smartphone" size={82} color={theme.warning} strokeWidth={1.7} />
+      <div style={{ position: "absolute", right: -16, top: -8, transform: "rotate(-10deg)" }}>
+        <IconGlyph name="wifi-off" size={36} color={theme.danger} strokeWidth={2} />
+      </div>
+    </div>
+    <div style={{ ...mailMono, color: theme.text, fontSize: 23 }}>ТЕЛЕФОН ВЫКЛЮЧЕН</div>
+    <div style={{ ...mailMono, color: theme.danger, fontSize: 17 }}>СВЯЗИ НЕТ</div>
+  </div>
+);
+
+const MailQueuePanel: React.FC<{
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  title?: string;
+  rows?: number;
+  opacity?: number;
+  activeRow?: number;
+  activeTone?: string;
+}> = ({
+  left,
+  top,
+  width,
+  height,
+  title = "ОЧЕРЕДЬ",
+  rows = 3,
+  opacity = 1,
+  activeRow = -1,
+  activeTone = theme.accent,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      left,
+      top,
+      width,
+      height,
+      borderRadius: 28,
+      background: `${theme.panel}D9`,
+      border: `3px solid ${theme.accent2}88`,
+      boxShadow: `0 0 44px ${theme.accent2}1F`,
+      opacity,
+      overflow: "hidden",
+    }}
+  >
+    <div
+      style={{
+        position: "absolute",
+        left: 24,
+        top: 20,
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        color: theme.accent2,
+        ...mailMono,
+        fontSize: 23,
+      }}
+    >
+      <IconGlyph name="inbox" size={30} color={theme.accent2} strokeWidth={1.8} />
+      <span>{title}</span>
+    </div>
+    {Array.from({ length: rows }).map((_, i) => {
+      const tone = i === activeRow ? activeTone : theme.subtext;
+      return (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: 24,
+            right: 24,
+            top: 105 + i * 112,
+            height: 78,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            padding: "0 18px",
+            borderRadius: 16,
+            background: `${tone}${i === activeRow ? "22" : "0D"}`,
+            border: `2px solid ${tone}${i === activeRow ? "AA" : "44"}`,
+            color: i === activeRow ? theme.text : theme.subtext,
+            transform: `translateX(${i === activeRow ? 4 : 0}px)`,
+          }}
+        >
+          <IconGlyph name="mail" size={30} color={tone} strokeWidth={1.7} />
+          <span style={{ ...mailMono, fontSize: 20 }}>{`ПИСЬМО · № ${i + 1}`}</span>
+          {i === activeRow ? <IconGlyph name="clock-3" size={22} color={activeTone} strokeWidth={1.8} /> : null}
+        </div>
+      );
+    })}
+  </div>
+);
+
+const mailQueueTitle: Record<MailQueuePhase, string> = {
+  offline: "АДРЕСАТ В ПОЛЁТЕ · СВЯЗИ НЕТ",
+  queued: "ПИСЬМО ЛЕЖИТ В ОЧЕРЕДИ",
+  retry: "ВРЕМЕННАЯ ОШИБКА · ПОВТОР",
+  backoff: "ПОВТОРЫ ИДУТ С ИНТЕРВАЛОМ",
+  wait: "СЕРВЕР ХРАНИТ ПИСЬМО",
+};
+
+/** Буквальная очередь store-and-forward: письмо ждёт, повторяется и не теряется. */
+export const MailQueueVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: MailQueuePhase;
+}> = ({ local, fps, impactLocal, phase = "queued" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+  const reveal = spring({ frame: Math.max(0, local - impactLocal), fps, config: { damping: 12, mass: 0.7 } });
+
+  if (phase === "offline") {
+    const sendP = smooth(clamp01((local - 7) / 28));
+    return (
+      <>
+        <MailHeader icon="plane" text={mailQueueTitle[phase]} color={theme.warning} opacity={enter} />
+        <OfflinePhone x={200} y={455} opacity={enter} />
+        <div style={{ position: "absolute", left: 465, top: 420, opacity: enter * (0.7 + 0.3 * sendP) }}>
+          <IconGlyph name="plane" size={74} color={theme.warning} strokeWidth={1.6} />
+          <div style={{ ...mailMono, color: theme.warning, fontSize: 18, marginTop: 8, textAlign: "center" }}>САМОЛЁТ</div>
+        </div>
+        <MailQueuePanel
+          left={585}
+          top={410}
+          width={370}
+          height={590}
+          title="СЕРВЕР"
+          rows={2}
+          opacity={enter}
+          activeRow={1}
+          activeTone={theme.accent}
+        />
+        <MailEnvelope
+          x={332 + 240 * sendP}
+          y={720 - 115 * sendP}
+          opacity={enter}
+          color={theme.accent}
+          rotate={-4 + 4 * sendP}
+          label="ПИСЬМО"
+        />
+        <MailBadge text="ПИСЬМО ЖДЁТ СВЯЗИ" tone={theme.accent} opacity={enter} />
+        <PulseRing x={760} y={650} triggerFrame={impactLocal} tone="accent" size={230} />
+      </>
+    );
+  }
+
+  if (phase === "queued") {
+    return (
+      <>
+        <MailHeader icon="inbox" text={mailQueueTitle[phase]} color={theme.accent2} opacity={enter} />
+        <MailQueuePanel
+          left={145}
+          top={405}
+          width={690}
+          height={620}
+          title="ОЧЕРЕДЬ ПОЧТОВОГО СЕРВЕРА"
+          rows={3}
+          opacity={enter}
+          activeRow={1}
+          activeTone={theme.accent}
+        />
+        <OfflinePhone x={950} y={500} opacity={enter} scale={0.65} />
+        <div
+          style={{
+            position: "absolute",
+            left: 875,
+            top: 850,
+            width: 120,
+            height: 3,
+            background: `${theme.warning}88`,
+            opacity: enter,
+          }}
+        />
+        <div style={{ position: "absolute", left: 895, top: 875, color: theme.warning, ...mailMono, fontSize: 17, opacity: enter }}>
+          ЖДЁМ СВЯЗИ
+        </div>
+        <MailBadge text="ХРАНИМ ДО ДОСТАВКИ" tone={theme.accent} opacity={enter} />
+        <PulseRing x={500} y={620} triggerFrame={impactLocal} tone="accent" size={250} />
+      </>
+    );
+  }
+
+  if (phase === "retry") {
+    const cycleP = smooth(clamp01(((local - impactLocal) % 72) / 50));
+    const routeP = local < impactLocal ? 0 : cycleP;
+    const returning = routeP > 0.62;
+    // Обе дорожки проходят ниже строк очереди; вертикальный участок справа
+    // визуально связывает их с временно недоступным сервером.
+    const retryPath = {
+      left: 480,
+      right: 745,
+      startX: 500,
+      endX: 650,
+      outboundY: 815,
+      returnY: 1040,
+    };
+    const mailX = returning
+      ? retryPath.endX - ((routeP - 0.62) / 0.38) * (retryPath.endX - retryPath.startX)
+      : retryPath.startX + (routeP / 0.62) * (retryPath.endX - retryPath.startX);
+    const mailY = returning ? retryPath.returnY : retryPath.outboundY;
+    const attempt = 1 + Math.floor(Math.max(0, local - impactLocal) / 72) % 3;
+    return (
+      <>
+        <MailHeader icon="rotate-cw" text={mailQueueTitle[phase]} color={theme.danger} opacity={enter} />
+        <MailQueuePanel
+          left={95}
+          top={420}
+          width={385}
+          height={570}
+          title="ОЧЕРЕДЬ"
+          rows={2}
+          opacity={enter}
+          activeRow={0}
+          activeTone={theme.warning}
+        />
+        <MailServerCard
+          x={880}
+          y={470}
+          label="СЕРВЕР ПОЛУЧАТЕЛЯ"
+          detail="ВРЕМЕННО НЕДОСТУПЕН"
+          color={theme.danger}
+          opacity={enter}
+          width={270}
+          height={270}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: retryPath.left,
+            top: retryPath.outboundY,
+            width: retryPath.right - retryPath.left,
+            height: 4,
+            borderTop: `3px dashed ${theme.accent}99`,
+            opacity: enter,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: retryPath.left,
+            top: retryPath.returnY,
+            width: retryPath.right - retryPath.left,
+            height: 4,
+            borderTop: `3px dashed ${theme.success}99`,
+            opacity: enter,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: retryPath.right - 3,
+            top: 740,
+            width: 3,
+            height: retryPath.outboundY - 740,
+            borderLeft: `3px dashed ${theme.accent}99`,
+            opacity: enter,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: retryPath.right - 3,
+            top: retryPath.outboundY,
+            width: 3,
+            height: retryPath.returnY - retryPath.outboundY,
+            borderLeft: `3px dashed ${theme.success}99`,
+            opacity: enter,
+          }}
+        />
+        <div style={{ position: "absolute", left: 615, top: 900, transform: "translateX(-50%)", opacity: enter }}>
+          <IconGlyph name="rotate-cw" size={40} color={theme.success} strokeWidth={1.8} />
+          <div style={{ ...mailMono, color: theme.success, fontSize: 17, marginTop: 2 }}>ПОВТОР</div>
+        </div>
+        <MailEnvelope
+          x={mailX}
+          y={mailY}
+          opacity={enter * (local >= impactLocal ? 1 : 0.5)}
+          color={returning ? theme.success : theme.accent}
+          label={`ПОПЫТКА ${attempt}`}
+          rotate={returning ? 180 : 0}
+        />
+        <MailBadge text="ОШИБКА ВРЕМЕННАЯ · ПОВТОР" tone={theme.danger} opacity={enter * (0.8 + 0.2 * reveal)} />
+        <PulseRing x={880} y={600} triggerFrame={impactLocal} tone="danger" size={230} />
+      </>
+    );
+  }
+
+  if (phase === "backoff") {
+    const points = [
+      { x: 175, icon: "send", label: "ПОПЫТКА 1", tone: theme.accent },
+      { x: 415, icon: "clock-3", label: "30 МИН", tone: theme.warning },
+      { x: 655, icon: "send", label: "ПОПЫТКА 2", tone: theme.accent },
+      { x: 895, icon: "clock-3", label: "2–3 ЧАСА", tone: theme.accent2 },
+    ];
+    const focus = smooth(clamp01((local - impactLocal) / 18));
+    return (
+      <>
+        <MailHeader icon="clock-3" text={mailQueueTitle[phase]} color={theme.warning} opacity={enter} />
+        <div
+          style={{
+            position: "absolute",
+            left: 175,
+            top: 605,
+            width: 720,
+            height: 4,
+            background: `${theme.subtext}66`,
+            opacity: enter,
+          }}
+        />
+        {points.map((point, i) => {
+          const pointP = spring({ frame: Math.max(0, local - 5 - i * 5), fps, config: { damping: 14, mass: 0.7 } });
+          const active = i === 2 || i === 3;
+          return (
+            <div
+              key={point.label}
+              style={{
+                position: "absolute",
+                left: point.x - 86,
+                top: 500,
+                width: 172,
+                height: 208,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 13,
+                borderRadius: 22,
+                background: `${active && focus > 0.2 ? point.tone : theme.panel}E8`,
+                border: `3px solid ${point.tone}${active && focus > 0.2 ? "CC" : "66"}`,
+                boxShadow: active && focus > 0.2 ? `0 0 30px ${point.tone}33` : "none",
+                opacity: enter * pointP,
+                transform: `translateY(${(1 - pointP) * 20}px) scale(${0.9 + pointP * 0.1})`,
+              }}
+            >
+              <IconGlyph name={point.icon} size={54} color={point.tone} strokeWidth={1.8} />
+              <span style={{ ...mailMono, fontSize: 18, color: active && focus > 0.2 ? theme.text : theme.subtext, textAlign: "center" }}>{point.label}</span>
+            </div>
+          );
+        })}
+        <div style={{ position: "absolute", left: W / 2, top: 820, transform: "translateX(-50%)", ...mailMono, color: theme.subtext, fontSize: 22, opacity: enter }}>
+          ПОТОМ — ОДНА ПОПЫТКА РАЗ В 2–3 ЧАСА
+        </div>
+        <MailBadge text="ПОВТОРЫ НЕ ЧАСТЯТ · ПИСЬМО НЕ ТЕРЯЕТСЯ" tone={theme.success} opacity={enter} />
+        <PulseRing x={655} y={605} triggerFrame={impactLocal} tone="success" size={190} />
+      </>
+    );
+  }
+
+  // wait
+  const days = ["1", "2", "3", "4", "5"];
+  return (
+    <>
+      <MailHeader icon="calendar-days" text={mailQueueTitle[phase]} color={theme.accent2} opacity={enter} />
+      <MailQueuePanel
+        left={135}
+        top={420}
+        width={550}
+        height={550}
+        title="ОЧЕРЕДЬ СЕРВЕРА"
+        rows={2}
+        opacity={enter}
+        activeRow={0}
+        activeTone={theme.accent}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 735,
+          top: 435,
+          width: 250,
+          height: 520,
+          borderRadius: 24,
+          background: `${theme.panel}E8`,
+          border: `3px solid ${theme.accent2}88`,
+          opacity: enter,
+          boxShadow: `0 0 38px ${theme.accent2}22`,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, position: "absolute", left: 22, top: 22, ...mailMono, fontSize: 20, color: theme.accent2 }}>
+          <IconGlyph name="calendar-days" size={28} color={theme.accent2} strokeWidth={1.8} />
+          СРОК ХРАНЕНИЯ
+        </div>
+        {days.map((day, i) => {
+          const dayP = spring({ frame: Math.max(0, local - 7 - i * 3), fps, config: { damping: 15, mass: 0.7 } });
+          return (
+            <div
+              key={day}
+              style={{
+                position: "absolute",
+                left: 25,
+                top: 105 + i * 70,
+                width: 200,
+                height: 48,
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                padding: "0 14px",
+                borderRadius: 12,
+                background: `${i >= 3 ? theme.warning : theme.accent2}18`,
+                border: `2px solid ${i >= 3 ? theme.warning : theme.accent2}66`,
+                opacity: enter * dayP,
+              }}
+            >
+              <IconGlyph name="clock-3" size={23} color={i >= 3 ? theme.warning : theme.accent2} strokeWidth={1.8} />
+              <span style={{ ...mailMono, color: theme.text, fontSize: 19 }}>{`ДЕНЬ ${day}`}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ position: "absolute", left: 860, top: 1010, transform: "translateX(-50%)", ...mailMono, color: theme.warning, fontSize: 25, opacity: enter, whiteSpace: "nowrap" }}>
+        4–5 ДНЕЙ
+      </div>
+      <MailBadge text="ХРАНИМ ДО ОКОНЧАТЕЛЬНОГО ОТКАЗА" tone={theme.warning} opacity={enter} />
+      <PulseRing x={410} y={620} triggerFrame={impactLocal} tone="warning" size={220} />
+    </>
+  );
+};
+
+const mailboxTitle: Record<MailServerHandoffPhase, string> = {
+  accept: "СЕРВЕР ПРИНИМАЕТ КОНВЕРТ",
+  relay: "КОНВЕРТ ПЕРЕДАЁТСЯ ДАЛЬШЕ",
+  mailbox: "ПИСЬМО В ПОЧТОВОМ ЯЩИКЕ",
+};
+
+/** Буквальный путь письма: принятие, передача узлу и финальный серверный ящик. */
+export const MailServerHandoffVisual: React.FC<{
+  local: number;
+  fps: number;
+  impactLocal: number;
+  phase?: MailServerHandoffPhase;
+}> = ({ local, fps, impactLocal, phase = "accept" }) => {
+  const enter = spring({ frame: local, fps, config: { damping: 15, mass: 0.8 } });
+
+  if (phase === "accept") {
+    const sendP = smooth(clamp01((local - 8) / 30));
+    const envelopeOpacity = enter * (1 - smooth(clamp01((sendP - 0.78) / 0.18)));
+    return (
+      <>
+        <MailHeader icon="send" text={mailboxTitle[phase]} color={theme.accent} opacity={enter} />
+        <MailServerCard x={190} y={465} label="ОТПРАВИТЕЛЬ" detail="ТЕЛЕФОН" icon="smartphone" color={theme.accent} opacity={enter} />
+        <MailServerCard x={850} y={465} label="ПОЧТОВЫЙ СЕРВЕР" detail="ПРИНЯЛ ПИСЬМО" color={theme.accent2} opacity={enter} width={330} />
+        <div style={{ position: "absolute", left: 330, top: 625, width: 350, height: 4, borderTop: `3px dashed ${theme.accent}99`, opacity: enter }} />
+        <MailEnvelope x={340 + 260 * sendP} y={625} opacity={envelopeOpacity} color={theme.accent} />
+        <div style={{ position: "absolute", left: 850, top: 800, transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 8, color: theme.success, ...mailMono, fontSize: 21, opacity: enter }}>
+          <IconGlyph name="check" size={28} color={theme.success} strokeWidth={2} />
+          ПРИНЯТО
+        </div>
+        <MailBadge text="ПИСЬМО ПРИНЯТО СЕРВЕРОМ" tone={theme.success} opacity={enter} />
+        <PulseRing x={850} y={625} triggerFrame={impactLocal} tone="success" size={220} />
+      </>
+    );
+  }
+
+  if (phase === "relay") {
+    const relayP = smooth(clamp01((local - 8) / 54));
+    const firstP = smooth(clamp01(relayP / 0.45));
+    const secondP = smooth(clamp01((relayP - 0.55) / 0.45));
+    const firstOpacity = enter * (1 - smooth(clamp01((relayP - 0.34) / 0.14)));
+    const secondOpacity = enter * smooth(clamp01((relayP - 0.52) / 0.14));
+    return (
+      <>
+        <MailHeader icon="arrow-right" text={mailboxTitle[phase]} color={theme.accent2} opacity={enter} />
+        <MailServerCard x={165} y={480} label="СЕРВЕР 1" detail="ПРИНЯЛ · ХРАНИТ" color={theme.accent} opacity={enter} width={230} height={245} />
+        <MailServerCard x={540} y={480} label="СЕРВЕР 2" detail="ХРАНИТ · ПЕРЕДАЁТ" color={theme.accent2} opacity={enter} width={230} height={245} />
+        <MailServerCard x={915} y={480} label="СЕРВЕР 3" detail="ПОЛУЧАЕТ" color={theme.success} opacity={enter} width={230} height={245} />
+        <div style={{ position: "absolute", left: 280, top: 625, width: 150, height: 4, borderTop: `3px dashed ${theme.accent}99`, opacity: enter }} />
+        <div style={{ position: "absolute", left: 655, top: 625, width: 150, height: 4, borderTop: `3px dashed ${theme.accent2}99`, opacity: enter }} />
+        <MailEnvelope x={285 + 65 * firstP} y={625} opacity={firstOpacity} color={theme.accent} />
+        <MailEnvelope x={655 + 65 * secondP} y={625} opacity={secondOpacity} color={theme.success} />
+        <MailBadge text="КАЖДЫЙ УЗЕЛ: ПРИНЯЛ · СОХРАНИЛ · ПЕРЕДАЛ" tone={theme.accent2} opacity={enter} />
+        <PulseRing x={915} y={625} triggerFrame={impactLocal} tone="success" size={220} />
+      </>
+    );
+  }
+
+  // mailbox
+  const dropP = smooth(clamp01((local - 8) / 34));
+  const envelopeOpacity = enter * (1 - smooth(clamp01((dropP - 0.72) / 0.2)));
+  return (
+    <>
+      <MailHeader icon="inbox" text={mailboxTitle[phase]} color={theme.success} opacity={enter} />
+      <MailServerCard x={210} y={465} label="СЕРВЕР ПОЛУЧАТЕЛЯ" detail="ПРИНЯЛ ПИСЬМО" color={theme.accent2} opacity={enter} width={320} height={320} />
+      <div
+        style={{
+          position: "absolute",
+          left: 555,
+          top: 420,
+          width: 410,
+          height: 535,
+          borderRadius: 28,
+          background: `${theme.panel}E8`,
+          border: `3px solid ${theme.success}99`,
+          boxShadow: `0 0 46px ${theme.success}26`,
+          opacity: enter,
+        }}
+      >
+        <div style={{ position: "absolute", left: 28, top: 24, display: "flex", alignItems: "center", gap: 10, ...mailMono, fontSize: 23, color: theme.success }}>
+          <IconGlyph name="inbox" size={31} color={theme.success} strokeWidth={1.8} />
+          ПОЧТОВЫЙ ЯЩИК
+        </div>
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: 28,
+              right: 28,
+              top: 105 + i * 116,
+              height: 82,
+              borderRadius: 16,
+              background: `${i === 1 ? theme.success : theme.subtext}12`,
+              border: `2px solid ${i === 1 ? theme.success : theme.subtext}55`,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 16px",
+              color: i === 1 ? theme.text : theme.subtext,
+              ...mailMono,
+              fontSize: 19,
+            }}
+          >
+            <span>{i === 1 ? "НОВОЕ ПИСЬМО" : `СООБЩЕНИЕ № ${i + 1}`}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 365, top: 625, width: 210, height: 4, borderTop: `3px dashed ${theme.success}99`, opacity: enter }} />
+      <MailEnvelope x={370 + 380 * dropP} y={625} opacity={envelopeOpacity} color={theme.success} />
+      <MailBadge text="ПИСЬМО ЖДЁТ ЧТЕНИЯ" tone={theme.success} opacity={enter} />
+      <PulseRing x={760} y={625} triggerFrame={impactLocal} tone="success" size={240} />
+    </>
+  );
+};
+
 /* ──────────────────────────── сцена-сториборд ──────────────────────────── */
 
 /** Каждая фраза диктора — свой бит с движением камеры между битами. */
@@ -8674,6 +11925,13 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "devices-meet": { scale: 1.12, y: -60 },
     handshake: { scale: 1.22, y: -110 },
     "title-slam": { scale: 1.0, y: 0 },
+    "power-reset-sequence": { scale: 0.88, y: -20 },
+    "sleep-to-ram": { scale: 0.9, y: -20 },
+    "reset-vector-launch": { scale: 0.88, y: -20 },
+    "nfc-card-coil": { scale: 0.9, y: -20 },
+    "nfc-field-response": { scale: 0.9, y: -20 },
+    "spell-distance": { scale: 0.9, y: -20 },
+    "inverted-index-merge": { scale: 0.88, y: -20 },
     "password-leak": { scale: 1.05, y: -30 },
     "hash-table": { scale: 0.98, y: -20 },
     "minimal-perfect-hash": { scale: 0.9, y: -20 },
@@ -8686,8 +11944,13 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "paradox-box": { scale: 0.9, y: -30 },
     "proof-sequence": { scale: 0.92, y: -20 },
     "fft-wave": { scale: 0.94, y: -30 },
+    "audio-fingerprint": { scale: 0.9, y: -20 },
+    "echo-cancellation": { scale: 0.9, y: -20 },
+    "active-noise-cancel": { scale: 0.9, y: -20 },
     "orbit-fft-groups": { scale: 0.88, y: -30 },
     "qr-repair": { scale: 0.9, y: -30 },
+    "qr-phone-scan": { scale: 0.9, y: -25 },
+    "redundancy-note": { scale: 0.9, y: -20 },
     "hll-estimate": { scale: 0.92, y: -20 },
     "bloom-bitarray": { scale: 0.88, y: -30 },
     "bloom-probe": { scale: 0.88, y: -20 },
@@ -8698,6 +11961,7 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "hamming-word": { scale: 0.9, y: -25 },
     "hamming-syndrome": { scale: 0.88, y: -25 },
     "gps-relativity": { scale: 0.9, y: -20 },
+    "gps-pseudorange": { scale: 0.9, y: -20 },
     "mt-recovery": { scale: 0.92, y: -20 },
     "cuckoo-table": { scale: 0.9, y: -30 },
     "cuckoo-cycle": { scale: 0.88, y: -30 },
@@ -8720,12 +11984,55 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
     "sudoku-exact-cover": { scale: 0.88, y: -22 },
     "amdahl-speedup": { scale: 0.9, y: -20 },
     "gray-code": { scale: 0.92, y: -10 },
+    "ai-hallucination": { scale: 0.9, y: -20 },
     "consistent-hash-ring": { scale: 0.9, y: -20 },
     "bwt-matrix": { scale: 0.88, y: -20 },
     "bwt-invert": { scale: 0.9, y: -20 },
     "quic-migration": { scale: 0.9, y: -20 },
     "skip-list": { scale: 0.92, y: -20 },
     "elias-fano": { scale: 0.9, y: -20 },
+    "ariane-overflow": { scale: 0.88, y: -20 },
+    "password-hash": { scale: 0.92, y: -20 },
+    "polarizer-stack": { scale: 0.9, y: -20 },
+    "capacitive-touch": { scale: 0.94, y: -20 },
+    "proximity-sensor": { scale: 0.9, y: -20 },
+    "apk-update-signature": { scale: 0.9, y: -20 },
+    "face-id-depth": { scale: 0.94, y: -20 },
+    "bgp-reroute": { scale: 0.92, y: -20 },
+    "usb-pd-negotiation": { scale: 0.92, y: -20 },
+    "convolution-stencil": { scale: 0.92, y: -20 },
+    "gpu-data-center": { scale: 0.88, y: -20 },
+    "matrix-multiply": { scale: 0.88, y: -20 },
+    "quantization-loss": { scale: 0.9, y: -20 },
+    "progressive-image-scans": { scale: 0.9, y: -20 },
+    "wifi-airtime": { scale: 0.92, y: -20 },
+    "wifi-signal-vs-airtime": { scale: 0.9, y: -20 },
+    "wifi-login": { scale: 0.9, y: -20 },
+    "wifi-four-way": { scale: 0.86, y: -20 },
+    "bluetooth-hopping": { scale: 0.9, y: -20 },
+    "find-network": { scale: 0.88, y: -20 },
+    "rotating-key-lock": { scale: 0.9, y: -20 },
+    "diffusion-denoise": { scale: 0.92, y: -20 },
+    "tls-handshake": { scale: 0.92, y: -20 },
+    "cold-battery-voltage-drop": { scale: 0.9, y: -20 },
+    "incognito-session": { scale: 0.92, y: -20 },
+    "context-window": { scale: 0.9, y: -20 },
+    "attention-cost": { scale: 0.9, y: -20 },
+    "wallet-copy": { scale: 0.92, y: -20 },
+    "multi-frame-stack": { scale: 0.9, y: -20 },
+    "ois-stabilization": { scale: 0.88, y: -20 },
+    "mail-queue": { scale: 0.9, y: -20 },
+    "mail-server-handoff": { scale: 0.9, y: -20 },
+    "totp-window": { scale: 0.9, y: -20 },
+    "rolling-shutter": { scale: 0.9, y: -20 },
+    "operational-transform": { scale: 0.9, y: -20 },
+    "microwave-dielectric": { scale: 0.9, y: -20 },
+    "magnetron-cavity": { scale: 0.88, y: -20 },
+    "hotword-spotting": { scale: 0.9, y: -20 },
+    "halving-schedule": { scale: 0.9, y: -20 },
+    "traffic-segment": { scale: 0.9, y: -20 },
+    "reward-check": { scale: 0.9, y: -20 },
+    "double-ratchet": { scale: 0.88, y: -20 },
   };
   const cur = cams[slot.beat.visual] ?? { scale: 1, y: 0 };
   const prev = idx > 0 ? cams[slots[idx - 1].beat.visual] ?? cur : cur;
@@ -8758,6 +12065,76 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             impactLocal={impactLocal}
             text={slot.beat.params?.text as string}
             sub={slot.beat.params?.sub as string | undefined}
+          />
+        );
+      case "power-reset-sequence":
+        return (
+          <PowerResetSequenceVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as PowerResetPhase | undefined) ?? "stabilize"}
+          />
+        );
+      case "sleep-to-ram":
+        return (
+          <SleepToRamVisual
+            local={local}
+            fps={fps}
+            dur={dur}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as SleepToRamPhase | undefined) ?? "sleep"}
+          />
+        );
+      case "reset-vector-launch":
+        return (
+          <ResetVectorVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ResetVectorPhase | undefined) ?? "vector"}
+          />
+        );
+      case "nfc-card-coil":
+        return (
+          <NfcCardCoilVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as NfcCardCoilPhase | undefined) ?? "tap"}
+          />
+        );
+      case "nfc-field-response":
+        return (
+          <NfcFieldResponseVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as NfcFieldResponsePhase | undefined) ?? "field"}
+          />
+        );
+      case "spell-distance":
+        return (
+          <SpellDistanceVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as SpellDistancePhase | undefined) ?? "typo"}
+            query={slot.beat.params?.query as string | undefined}
+            correction={slot.beat.params?.correction as string | undefined}
+            source={slot.beat.params?.source as string | undefined}
+            target={slot.beat.params?.target as string | undefined}
+            limit={slot.beat.params?.limit as number | undefined}
+          />
+        );
+      case "inverted-index-merge":
+        return (
+          <InvertedIndexVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as InvertedIndexPhase | undefined) ?? "preindex"}
+            source={(slot.beat.params?.source as "library" | "web" | undefined) ?? "web"}
           />
         );
       case "password-leak":
@@ -8879,6 +12256,33 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             phase={(slot.beat.params?.phase as "square" | "fft" | undefined) ?? "square"}
           />
         );
+      case "audio-fingerprint":
+        return (
+          <AudioFingerprintVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as AudioFingerprintPhase | undefined) ?? "noise"}
+          />
+        );
+      case "echo-cancellation":
+        return (
+          <EchoCancellationVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as EchoCancellationPhase | undefined) ?? "mixture"}
+          />
+        );
+      case "active-noise-cancel":
+        return (
+          <ActiveNoiseCancelVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ActiveNoiseCancelPhase | undefined) ?? "life"}
+          />
+        );
       case "qr-repair":
         return (
           <QrRepair
@@ -8889,6 +12293,25 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             damaged={slot.beat.params?.damaged as number | undefined}
             label={slot.beat.params?.label as string | undefined}
             weather={slot.beat.params?.weather as boolean | undefined}
+          />
+        );
+      case "qr-phone-scan":
+        return (
+          <QrPhoneScanVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            url={slot.beat.params?.url as string | undefined}
+            damaged={slot.beat.params?.damaged as number | undefined}
+          />
+        );
+      case "redundancy-note":
+        return (
+          <RedundancyNoteVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as RedundancyNotePhase | undefined) ?? "setup"}
           />
         );
       case "hll-estimate":
@@ -9004,6 +12427,15 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             fps={fps}
             impactLocal={impactLocal}
             phase={(slot.beat.params?.phase as "orbit" | "speed" | "gravity" | "balance" | "factory" | "correction" | undefined) ?? "orbit"}
+          />
+        );
+      case "gps-pseudorange":
+        return (
+          <GpsPseudorangeVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as "listening" | "signals" | "spheres" | "correction" | undefined) ?? "listening"}
           />
         );
       case "mt-recovery":
@@ -9375,6 +12807,460 @@ export const StoryScene: React.FC<{ scene: StoryProps; words: Word[]; frames: nu
             phase={(slot.beat.params?.phase as RaftQuorumPhase | undefined) ?? "cluster"}
             quorum={slot.beat.params?.quorum as boolean | undefined}
             leader={slot.beat.params?.leader as number | undefined}
+          />
+        );
+      case "ariane-overflow":
+        return (
+          <ArianeOverflowVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ArianeOverflowPhase | undefined) ?? "overflow"}
+          />
+        );
+      case "ai-hallucination":
+        return (
+          <AiHallucinationVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as AiHallucinationPhase | undefined) ?? "predict"}
+          />
+        );
+      case "password-hash":
+        return (
+          <PasswordHashVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as PasswordHashPhase | undefined) ?? "store"}
+          />
+        );
+      case "polarizer-stack":
+        return (
+          <PolarizerStackVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as PolarizerPhase | undefined) ?? "pair"}
+          />
+        );
+      case "digital-signature":
+        return (
+          <DigitalSignatureVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as DigitalSignaturePhase | undefined) ?? "sign"}
+            amount={slot.beat.params?.amount as string | undefined}
+            recipient={slot.beat.params?.recipient as string | undefined}
+            signature={slot.beat.params?.signature as string | undefined}
+            privKey={slot.beat.params?.privKey as string | undefined}
+            pubKey={slot.beat.params?.pubKey as string | undefined}
+          />
+        );
+      case "apk-update-signature":
+        return (
+          <ApkUpdateSignatureVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ApkUpdateSignaturePhase | undefined) ?? "store"}
+            app={slot.beat.params?.app as string | undefined}
+            version={slot.beat.params?.version as string | undefined}
+            installedVersion={slot.beat.params?.installedVersion as string | undefined}
+            certificate={slot.beat.params?.certificate as string | undefined}
+            installedCertificate={slot.beat.params?.installedCertificate as string | undefined}
+            incomingCertificate={slot.beat.params?.incomingCertificate as string | undefined}
+            signature={slot.beat.params?.signature as string | undefined}
+            company={slot.beat.params?.company as string | undefined}
+            payload={slot.beat.params?.payload as string | undefined}
+          />
+        );
+      case "face-id-depth":
+        return (
+          <FaceIdDepthVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as FaceIdDepthPhase | undefined) ?? "darkness"}
+          />
+        );
+      case "capacitive-touch":
+        return (
+          <CapacitiveTouchVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as CapacitiveTouchPhase | undefined) ?? "grid"}
+          />
+        );
+      case "proximity-sensor":
+        return (
+          <ProximitySensorVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ProximitySensorPhase | undefined) ?? "near"}
+          />
+        );
+      case "bgp-reroute":
+        return (
+          <BgpRerouteVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as BgpReroutePhase | undefined) ?? "break"}
+          />
+        );
+      case "usb-pd-negotiation":
+        return (
+          <UsbPdNegotiationVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as UsbPdNegotiationPhase | undefined) ?? "discover"}
+          />
+        );
+      case "convolution-stencil":
+        return (
+          <ConvolutionStencilVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ConvolutionStencilPhase | undefined) ?? "input"}
+          />
+        );
+      case "gpu-data-center":
+        return (
+          <GpuDataCenterVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as GpuDataCenterPhase | undefined) ?? "hall"}
+          />
+        );
+      case "matrix-multiply":
+        return (
+          <MatrixMultiplyVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MatrixMultiplyPhase | undefined) ?? "tables"}
+          />
+        );
+      case "quantization-loss":
+        return (
+          <QuantizationLossVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as QuantizationLossPhase | undefined) ?? "sharp"}
+          />
+        );
+      case "progressive-image-scans":
+        return (
+          <ProgressiveImageScansVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ProgressiveImageScansPhase | undefined) ?? "blur"}
+          />
+        );
+      case "wifi-airtime":
+        return (
+          <WifiAirtimeVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as WifiAirtimePhase | undefined) ?? "signal"}
+          />
+        );
+      case "wifi-login":
+        return (
+          <WifiLoginVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as WifiLoginPhase | undefined) ?? "enter"}
+          />
+        );
+      case "wifi-four-way":
+        return (
+          <WifiFourWayVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as WifiFourWayPhase | undefined) ?? "messages"}
+          />
+        );
+      case "wifi-signal-vs-airtime":
+        return <WifiSignalVsAirtimeVisual local={local} fps={fps} impactLocal={impactLocal} />;
+      case "bluetooth-hopping":
+        return (
+          <BluetoothHoppingVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as BluetoothHoppingPhase | undefined) ?? "hopping"}
+          />
+        );
+      case "find-network":
+        return (
+          <FindNetworkVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as FindNetworkPhase | undefined) ?? "network"}
+          />
+        );
+      case "rotating-key-lock":
+        return (
+          <RotatingKeyLockVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as RotatingKeyPhase | undefined) ?? "rotate"}
+          />
+        );
+      case "file-delete-recovery":
+        return (
+          <FileDeleteRecoveryVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as FileDeleteRecoveryPhase | undefined) ?? "unlink"}
+          />
+        );
+      case "block-chain":
+        return (
+          <BlockChainVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as BlockChainPhase | undefined) ?? "link"}
+          />
+        );
+      case "mempool-rbf":
+        return (
+          <MempoolRbfVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MempoolRbfPhase | undefined) ?? "broadcast"}
+          />
+        );
+      case "diffusion-denoise":
+        return (
+          <DiffusionDenoiseVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as DiffusionDenoisePhase | undefined) ?? "denoise"}
+            prompt={slot.beat.params?.prompt as string | undefined}
+            step={slot.beat.params?.step as number | undefined}
+            stepsTotal={slot.beat.params?.stepsTotal as number | undefined}
+          />
+        );
+      case "tls-handshake":
+        return (
+          <TlsHandshakeVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as TlsHandshakePhase | undefined) ?? "certificate"}
+          />
+        );
+      case "battery-sei-growth":
+        return (
+          <BatterySeiGrowthVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as SeiPhase | undefined) ?? "ions"}
+          />
+        );
+      case "battery-charge-limit":
+        return (
+          <BatteryChargeLimitVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ChargeLimitPhase | undefined) ?? "full"}
+          />
+        );
+      case "cold-battery-voltage-drop":
+        return (
+          <ColdBatteryVoltageDropVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ColdBatteryPhase | undefined) ?? "cold"}
+          />
+        );
+      case "incognito-session":
+        return (
+          <IncognitoSessionVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as IncognitoSessionPhase | undefined) ?? "request"}
+          />
+        );
+      case "context-window":
+        return (
+          <ContextWindowVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as ContextWindowPhase | undefined) ?? "desk"}
+          />
+        );
+      case "attention-cost":
+        return (
+          <AttentionCostVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as AttentionCostPhase | undefined) ?? "pairs"}
+          />
+        );
+      case "wallet-copy":
+        return (
+          <WalletCopyVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as WalletCopyPhase | undefined) ?? "copy"}
+          />
+        );
+      case "multi-frame-stack":
+        return (
+          <MultiFrameStackVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MultiFrameStackPhase | undefined) ?? "capture"}
+          />
+        );
+      case "ois-stabilization":
+        return (
+          <OisStabilizationVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as OisStabilizationPhase | undefined) ?? "handheld"}
+          />
+        );
+      case "mail-queue":
+        return (
+          <MailQueueVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MailQueuePhase | undefined) ?? "queued"}
+          />
+        );
+      case "mail-server-handoff":
+        return (
+          <MailServerHandoffVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MailServerHandoffPhase | undefined) ?? "accept"}
+          />
+        );
+      case "totp-window":
+        return (
+          <TotpWindowVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as TotpWindowPhase | undefined) ?? "offline"}
+            windowSeconds={slot.beat.params?.windowSeconds as number | undefined}
+            clockOffset={slot.beat.params?.clockOffset as number | undefined}
+            wide={slot.beat.params?.wide as boolean | undefined}
+          />
+        );
+      case "operational-transform":
+        return (
+          <OperationalTransformVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as OperationalTransformPhase | undefined) ?? "document"}
+          />
+        );
+      case "rolling-shutter":
+        return (
+          <RollingShutterVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as RollingShutterPhase | undefined) ?? "scan"}
+          />
+        );
+      case "microwave-dielectric":
+        return (
+          <MicrowaveDielectricVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MicrowaveDielectricPhase | undefined) ?? "contrast"}
+          />
+        );
+      case "magnetron-cavity":
+        return (
+          <MagnetronCavityVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as MagnetronCavityPhase | undefined) ?? "electrons"}
+          />
+        );
+      case "hotword-spotting":
+        return (
+          <HotwordSpottingVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as HotwordSpottingPhase | undefined) ?? "listen"}
+          />
+        );
+      case "halving-schedule":
+        return (
+          <HalvingScheduleVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as HalvingSchedulePhase | undefined) ?? "bakery"}
+          />
+        );
+      case "traffic-segment":
+        return (
+          <TrafficSegmentVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as TrafficSegmentPhase | undefined) ?? "ahead"}
+          />
+        );
+      case "reward-check":
+        return (
+          <RewardCheckVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as RewardCheckPhase | undefined) ?? "attempt"}
+          />
+        );
+      case "double-ratchet":
+        return (
+          <DoubleRatchetVisual
+            local={local}
+            fps={fps}
+            impactLocal={impactLocal}
+            phase={(slot.beat.params?.phase as DoubleRatchetPhase | undefined) ?? "message"}
           />
         );
       default:
